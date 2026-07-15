@@ -119,7 +119,6 @@ $demo_dz      = get_permalink( get_page_by_path( 'datenschutz' ) );
 				<h4>Legal</h4>
 				<a href="<?php echo esc_url( home_url( '/impressum/' ) ); ?>">Impressum</a>
 				<a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>">Datenschutz / Privacy Policy</a>
-				<a href="<?php echo esc_url( home_url( '/impressum/#legal' ) ); ?>">Legal Information</a>
 			</div>
 		</div>
 
