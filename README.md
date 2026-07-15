@@ -65,6 +65,54 @@ The download form only appears once both are configured; on wrong password the u
 
 ---
 
+## Deploying to production (full migration)
+
+> **The theme alone does _not_ reproduce the site.** The pages, navigation menu,
+> the "static front page" setting and other content live in the **database**, not
+> in the theme files. A working deployment therefore needs **both** the theme
+> **and** a database migration — uploading only the theme gives you an empty shell.
+
+### 1. Theme
+Upload & activate the `alphatec-tecreg/` theme (*Appearance → Themes → Add New → Upload*),
+or copy the folder to `wp-content/themes/`.
+
+### 2. Database — export (serialized-safe URL rewrite)
+From a local WP-CLI / Docker setup, rewrite the URLs to the production domain and
+export **without modifying the local DB**:
+
+```bash
+wp search-replace 'http://localhost:8080' 'https://www.alpha-tec.gmbh' \
+  --all-tables --export=alphatec-db-live.sql
+```
+
+> Never hand-edit the `.sql` to change URLs — WordPress stores serialized data with
+> byte-length prefixes, so a naive find/replace corrupts it. Always use
+> `wp search-replace` (or a serialized-safe tool like *Better Search Replace*).
+
+### 3. Database — import on the live host
+1. **Back up the live database first** (phpMyAdmin → *Export*).
+2. **Import** `alphatec-db-live.sql` (phpMyAdmin → *Import*, or `wp db import alphatec-db-live.sql`).
+   The dump drops & recreates the `wp_` tables, cleanly replacing existing content.
+3. Log in at `/wp-admin` with the **admin credentials from the source site** —
+   the import replaces the `wp_users` table.
+4. **Settings → Permalinks → Save Changes** to flush rewrite rules. **Skipping this
+   is the usual reason `/pricing/`, `/impressum/`, etc. return 404 after a migration.**
+
+### Caveats
+- **Table prefix** must be `wp_` (the dump's prefix). If `wp-config.php` uses a
+  different `$table_prefix`, set it to `wp_` (or re-export with the live prefix).
+- **Media / the fact-sheet PDF** are not in the database — upload them separately
+  to `wp-content/uploads` (Media library).
+- **Email** (demo & fact-sheet notifications) needs working SMTP on the host; lead
+  records are saved to the DB regardless (*Dashboard → Fact-sheet Leads*, CSV-exportable).
+
+### Alternative: one-step plugin migration
+Install **All-in-One WP Migration** (or **Duplicator**) on both sites, **Export**
+from local → import on live. It carries theme + pages + menu + settings + database
+and rewrites URLs automatically — no manual DB steps.
+
+---
+
 ## ⚠️ Before launch — action items
 
 1. **Funding logos — done.** Both official assets are wired into `footer.php`:
