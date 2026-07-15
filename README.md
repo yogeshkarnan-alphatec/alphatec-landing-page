@@ -1,137 +1,118 @@
-# ALPHATEC TecReg — WordPress theme
+# ALPHATEC — website
 
-Custom marketing theme for **ALPHA Compliance Hub** and **ALPHATEC AI Services**.
-Premium, minimalist "TecReg OS" design language (Linear / Palantir inspired), dark + light,
-with animated compliance diagrams. Classic PHP theme (no page builder required).
+The ALPHATEC marketing site as plain HTML, CSS and JavaScript. No WordPress, no PHP,
+no build step, no dependencies. Converted from the previous `alphatec-tecreg` WordPress
+theme; `assets/css/main.css` and every image are byte-for-byte identical to the originals,
+so the design is unchanged.
 
-Theme folder: `alphatec-tecreg/`
+## Structure
 
----
-
-## What's included
-
-| File | Purpose |
-|------|---------|
-| `front-page.php` | Homepage (hero, dual positioning, platform modules, AI agents, lifecycle, benefits, live stats, integration diagram, AI Services teaser, investor teaser) |
-| `template-ach.php` | **ACH — Compliance Hub** page: Product List / Certify / Predictive Management with product-page example diagrams |
-| `template-ai-services.php` | **ALPHATEC AI Services** page: data→prediction flow, enterprise-integration diagram, "What We Build" |
-| `template-investor-relations.php` | **Investor Relations** page + **password-protected fact-sheet download** + trajectory table |
-| `template-pricing.php` | **Pricing** page structure + CTA (prices intentionally left empty) |
-| `template-impressum.php` | **Impressum** (business/legal details, transferred from the old site) |
-| `template-privacy.php` | **Datenschutz / Privacy Policy** (transferred from the old site; GA/Maps flagged for review) |
-| `header.php` / `footer.php` | Shared shell; footer holds legal links + mandatory funding-logo placeholders |
-| `assets/css/main.css` | All styles |
-| `assets/js/main.js` | Theme toggle, scroll reveals, stat count-up, ambient knowledge-graph canvas |
-
----
-
-## Install
-
-1. Zip the `alphatec-tecreg` folder (or copy it to `wp-content/themes/alphatec-tecreg`).
-2. WordPress admin → **Appearance → Themes → Add New → Upload Theme** → activate **ALPHATEC TecReg**.
-
-## Required page setup (one-time)
-
-The templates link to each other by URL slug, so create these **Pages** and assign the matching
-*Template* (Page → Page Attributes → Template), then set the slug (Permalink):
-
-| Page title | Template | Slug |
-|-----------|----------|------|
-| Home | *(default)* — set as front page below | — |
-| ALPHA Compliance Hub | ACH — Compliance Hub | `alpha-compliance-hub` |
-| ALPHATEC AI Services | ALPHATEC AI Services | `ai-services` |
-| Investor Relations | Investor Relations | `investor-relations` |
-| Pricing | Pricing | `pricing` |
-| Impressum | Impressum | `impressum` |
-| Datenschutz | Datenschutz / Privacy Policy | `datenschutz` |
-
-Then:
-- **Settings → Reading → Your homepage displays → A static page → Homepage = Home.**
-  (The homepage design comes from `front-page.php` automatically.)
-- **Appearance → Menus →** create a "Primary Navigation" menu (Platform, AI Services, Investors, Pricing…) and assign it to the *Primary Navigation* location. Without a menu, a sensible default is shown.
-
-## Investor fact-sheet (password-protected download)
-
-Set both of these — **Appearance → Customize → Investor Relations**:
-- **Fact sheet file URL** — upload the PDF in Media, paste its URL.
-- **Fact sheet password** — the shared password investors type in.
-
-Or define in `wp-config.php`:
-```php
-define( 'ALPHATEC_IR_PASSWORD', 'your-password' );
-define( 'ALPHATEC_IR_FACTSHEET_URL', 'https://.../alphatec-fact-sheet.pdf' );
 ```
-The download form only appears once both are configured; on wrong password the user is bounced back with an error notice. (For stronger protection, store the PDF outside the web root and stream it — ask and I'll wire that up.)
-
----
-
-## Deploying to production (full migration)
-
-> **The theme alone does _not_ reproduce the site.** The pages, navigation menu,
-> the "static front page" setting and other content live in the **database**, not
-> in the theme files. A working deployment therefore needs **both** the theme
-> **and** a database migration — uploading only the theme gives you an empty shell.
-
-### 1. Theme
-Upload & activate the `alphatec-tecreg/` theme (*Appearance → Themes → Add New → Upload*),
-or copy the folder to `wp-content/themes/`.
-
-### 2. Database — export (serialized-safe URL rewrite)
-From a local WP-CLI / Docker setup, rewrite the URLs to the production domain and
-export **without modifying the local DB**:
-
-```bash
-wp search-replace 'http://localhost:8080' 'https://www.alpha-tec.gmbh' \
-  --all-tables --export=alphatec-db-live.sql
+index.html                      Homepage
+alpha-compliance-hub/index.html Platform page  → /alpha-compliance-hub/
+ai-services/index.html          AI Services    → /ai-services/
+investor-relations/index.html   Investor Relations
+pricing/index.html              Pricing
+impressum/index.html            Impressum
+datenschutz/index.html          Datenschutz / Privacy Policy
+404.html                        Not-found page
+assets/css/main.css             All styles
+assets/js/main.js               All behaviour + form handling
+assets/img/                     Logos and funding artwork
+CNAME                           Custom domain for GitHub Pages
+.nojekyll                       Tells GitHub Pages to serve files as-is
 ```
 
-> Never hand-edit the `.sql` to change URLs — WordPress stores serialized data with
-> byte-length prefixes, so a naive find/replace corrupts it. Always use
-> `wp search-replace` (or a serialized-safe tool like *Better Search Replace*).
+The WordPress theme this was converted from has been deleted. It remains in git history —
+`git show 4c6f0b2:alphatec-tecreg/functions.php`, or `git log --all -- alphatec-tecreg/`
+to browse it.
 
-### 3. Database — import on the live host
-1. **Back up the live database first** (phpMyAdmin → *Export*).
-2. **Import** `alphatec-db-live.sql` (phpMyAdmin → *Import*, or `wp db import alphatec-db-live.sql`).
-   The dump drops & recreates the `wp_` tables, cleanly replacing existing content.
-3. Log in at `/wp-admin` with the **admin credentials from the source site** —
-   the import replaces the `wp_users` table.
-4. **Settings → Permalinks → Save Changes** to flush rewrite rules. **Skipping this
-   is the usual reason `/pricing/`, `/impressum/`, etc. return 404 after a migration.**
+Each page is standalone: the nav, the demo modal and the footer are duplicated in every
+file. Changing any of them means editing all 7 pages (and `404.html` for nav/footer).
 
-### Caveats
-- **Table prefix** must be `wp_` (the dump's prefix). If `wp-config.php` uses a
-  different `$table_prefix`, set it to `wp_` (or re-export with the live prefix).
-- **Media / the fact-sheet PDF** are not in the database — upload them separately
-  to `wp-content/uploads` (Media library).
-- **Email** (demo & fact-sheet notifications) needs working SMTP on the host; lead
-  records are saved to the DB regardless (*Dashboard → Fact-sheet Leads*, CSV-exportable).
+Paths are **relative** (`../assets/css/main.css`), so the site renders correctly whether
+it is served from a domain root (`alpha-tec.gmbh`) or a subfolder
+(`username.github.io/alphatec-landing-page/`). Do not change these to absolute `/assets/...`
+paths — that breaks the GitHub Pages project URL.
 
-### Alternative: one-step plugin migration
-Install **All-in-One WP Migration** (or **Duplicator**) on both sites, **Export**
-from local → import on live. It carries theme + pages + menu + settings + database
-and rewrites URLs automatically — no manual DB steps.
+`404.html` is the one exception: it deliberately uses absolute paths, because it is served
+from arbitrary URLs where relative paths would resolve to the wrong place. It therefore only
+styles correctly on a root domain.
 
----
+## Local preview
 
-## ⚠️ Before launch — action items
+`file://` will not work — the pages link to directories (`../pricing/`), which need a server.
+Any static server does the job:
 
-1. **Funding logos — done.** Both official assets are wired into `footer.php`:
-   `assets/img/efre-esf-eu-sachsen.png` (EU *Kofinanziert* + *Freistaat Sachsen*) and
-   `assets/img/bsfz-siegel-2026.svg` (BSFZ FuE-Siegel 2026). Update the BSFZ seal each year when the
-   new-year version is issued.
-2. **Legal review.** Impressum + Datenschutz were transferred from the old site. Verify the CEO,
-   phone, tax IDs and register entries, and have the privacy policy reviewed. The **Google Analytics**
-   and **Google Maps** sections are marked — keep only if those services are actually used, and add a
-   consent banner if so.
-3. **Investor projections.** The trajectory table on the IR page contains confidential forward-looking
-   figures from the fact sheet — confirm whether they may appear publicly or should stay in the gated PDF only.
-4. **Pricing** is intentionally empty — fill tiers when content is ready.
-5. **Fonts.** Uses a refined system-font stack (SF Pro / Segoe). If you want a specific brand webfont
-   (e.g. the one on the current site), send the files and I'll self-host them.
-6. **Images / AI graphics.** The brief asks for AI-generated graphics; the current diagrams are
-   hand-built animated SVG (crisp, lightweight, no stock photos). Swap/extend as desired.
+```
+npx serve .
+```
 
-## Notes
-- No external requests — all CSS/JS is local; no CDN, no tracking by default.
-- Respects `prefers-reduced-motion` and `prefers-color-scheme`; theme toggle persists per browser.
-- Designed against the standalone HTML proof in the Claude artifact (homepage visual reference).
+In VS Code, the **Live Server** extension does the same with a right-click, no terminal.
+
+## Deploying to GitHub Pages
+
+The site lives at the repo root, so Pages can serve it directly:
+
+**Settings → Pages → Source: Deploy from a branch → Branch: `main` / `/ (root)`**
+
+`.nojekyll` stops GitHub from running Jekyll over the files. `404.html` is picked up
+automatically for unknown paths.
+
+### Custom domain
+
+`CNAME` is set to `www.alpha-tec.gmbh`. **This file alone changes nothing** — it only takes
+effect once DNS is pointed at GitHub:
+
+```
+www.alpha-tec.gmbh   CNAME   <username>.github.io
+```
+
+> ⚠️ `www.alpha-tec.gmbh` is the live company website. Repointing that DNS record replaces
+> the current site with this one. Verify on the `username.github.io/alphatec-landing-page/`
+> URL first, and only change DNS when you intend to go live.
+
+Then tick **Enforce HTTPS** in Settings → Pages once the certificate is issued.
+
+Any other static host (Netlify, Cloudflare Pages, S3, nginx) works too — there is nothing
+to build, just upload the files.
+
+## Forms
+
+Both forms — "Request a Demo" (in the modal on every page) and "Investor Fact Sheet"
+(on the Investor Relations page) — submit to [Web3Forms](https://web3forms.com), which
+emails each submission to the address tied to the access key.
+
+The access key is set **once**, at the top of `assets/js/main.js`:
+
+```js
+var WEB3FORMS_KEY = '...';
+```
+
+Both forms read from it, so there is only one place to change it. The key is a public,
+client-side value by design — it is not a secret, but anyone can read it off the site and
+post to it, so expect some spam if the site gets traffic.
+
+### What differs from the WordPress version
+
+* **No database.** WordPress stored every submission as a private "lead" post with a CSV
+  export in wp-admin. That is gone — the notification email is now the only record of a
+  submission. If an email is lost or filtered as spam, the lead is lost with it.
+* **The fact sheet is not auto-delivered.** WordPress redirected the visitor straight to
+  the PDF after they submitted. Now the request is emailed to Investor Relations and the
+  team sends the PDF manually, so nobody receives the confidential fact sheet without
+  ALPHATEC knowing who they are. There is no PDF URL to configure.
+* **JavaScript is required to submit.** The forms POST via `fetch`. Validation, the
+  honeypot check and the success screen all run client-side.
+
+## Before launch
+
+* Send one test submission through each form and confirm it arrives (and is not filtered
+  as spam). Email is now the only record — there is no database fallback.
+* Have the Datenschutz page reviewed — it needs a Web3Forms section (they process form
+  data on ALPHATEC's behalf), and the Google Analytics / Google Maps sections should be
+  removed unless those services are actually used. See the flagged notes on the page.
+* Verify the Impressum details (management, phone, tax IDs, register entries).
+* Confirm whether the forward-looking financial projections on the Investor Relations
+  page should be public.
+* Replace or remove the pricing placeholder note.

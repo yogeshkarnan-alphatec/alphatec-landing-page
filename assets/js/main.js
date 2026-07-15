@@ -1,7 +1,18 @@
 /* ALPHATEC TecReg — front-end interactions
-   theme toggle · scroll reveals · stat count-up · ambient knowledge-graph canvas */
+   theme toggle · scroll reveals · stat count-up · ambient knowledge-graph canvas
+   · demo + investor fact-sheet forms (Web3Forms) */
 (function () {
   'use strict';
+
+  /* =======================================================================
+     CONFIGURATION — set this once, it applies to every form on every page.
+
+     Get a free access key at https://web3forms.com : enter the address that
+     should receive submissions, and they email you the key. Paste it below.
+     Until it is set, the forms will refuse to submit and say so.
+     ======================================================================= */
+  var WEB3FORMS_KEY = 'a38f942f-04bf-488d-9ed5-f5b09841f692';
+
   var root = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -42,6 +53,11 @@
     }
   }
 
+  /* ---- footer copyright year ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.js-year'), function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
   /* ---- request-a-demo modal ---- */
   root.classList.add('has-js');
   var modal = document.getElementById('demo');
@@ -81,7 +97,145 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
-    if (isTarget()) { openModal(); }   // opened via #demo on load (e.g. after form submit)
+    if (isTarget()) { openModal(); }   // opened via #demo on load
+  }
+
+  /* =======================================================================
+     FORMS — the demo request and the investor fact-sheet request.
+
+     These replace the WordPress PHP handlers. Submissions are POSTed to
+     Web3Forms, which emails them to the address tied to WEB3FORMS_KEY.
+     Nothing is stored anywhere; the email is the only record.
+     ======================================================================= */
+  var KEY_UNSET = !WEB3FORMS_KEY || WEB3FORMS_KEY.indexOf('PASTE-YOUR') === 0;
+
+  function setError(form, msg) {
+    var slot = form.querySelector('.demo-error, .ir-error');
+    if (!slot) {
+      slot = document.createElement('p');
+      slot.className = form.classList.contains('ir-form') ? 'ir-error' : 'demo-error';
+      form.appendChild(slot);
+    }
+    slot.textContent = msg;
+    slot.hidden = !msg;
+  }
+
+  function submitToWeb3Forms(form, payload) {
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || !data.success) throw new Error(data.message || 'Submission failed.');
+        return data;
+      });
+    });
+  }
+
+  /* ---- demo request form ---- */
+  var demoForm = document.querySelector('.demo-form');
+  if (demoForm) {
+    demoForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      setError(demoForm, '');
+
+      // Honeypot: real users leave this empty, bots fill it. Fake success.
+      if (demoForm.elements.demo_website && demoForm.elements.demo_website.value) {
+        showDemoSuccess();
+        return;
+      }
+      if (!demoForm.elements.demo_consent.checked) {
+        setError(demoForm, 'Please tick the consent box so we can contact you.');
+        return;
+      }
+      if (KEY_UNSET) {
+        setError(demoForm, 'This form is not connected yet. Please email thomas.krause@alpha-tec.gmbh.');
+        return;
+      }
+
+      var btn = demoForm.querySelector('button[type="submit"]');
+      var label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      submitToWeb3Forms(demoForm, {
+        access_key: WEB3FORMS_KEY,
+        subject: 'Demo request: ' + demoForm.elements.demo_email.value,
+        from_name: 'ALPHATEC website',
+        Type: 'Demo request',
+        Name: demoForm.elements.demo_name.value || '—',
+        Company: demoForm.elements.demo_company.value || '—',
+        Email: demoForm.elements.demo_email.value,
+        Consent: 'yes',
+        'Source page': location.pathname
+      }).then(showDemoSuccess).catch(function (err) {
+        btn.disabled = false;
+        btn.innerHTML = label;
+        setError(demoForm, err.message || 'Something went wrong. Please try again or email us directly.');
+      });
+    });
+  }
+
+  function showDemoSuccess() {
+    var wrap = document.querySelector('.demo-formwrap');
+    if (!wrap) return;
+    wrap.innerHTML =
+      '<div class="demo-success" role="status">' +
+        '<div class="demo-success__mark" aria-hidden="true">✓</div>' +
+        '<h3>Thank you — request received.</h3>' +
+        '<p>Our team will be in touch shortly at the email you provided.</p>' +
+      '</div>';
+  }
+
+  /* ---- investor fact-sheet request form ---- */
+  var irForm = document.querySelector('.ir-form');
+  if (irForm) {
+    irForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      setError(irForm, '');
+
+      if (irForm.elements.ir_company && irForm.elements.ir_company.value) {
+        showIrSuccess();
+        return;
+      }
+      if (!irForm.elements.ir_consent.checked) {
+        setError(irForm, 'Please tick the consent box to receive the fact sheet.');
+        return;
+      }
+      if (KEY_UNSET) {
+        setError(irForm, 'This form is not connected yet. Please email investor.relation@alpha-tec.gmbh.');
+        return;
+      }
+
+      var btn = irForm.querySelector('button[type="submit"]');
+      var label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      submitToWeb3Forms(irForm, {
+        access_key: WEB3FORMS_KEY,
+        subject: 'Investor fact-sheet request: ' + irForm.elements.ir_email.value,
+        from_name: 'ALPHATEC website',
+        Type: 'Fact sheet request',
+        Email: irForm.elements.ir_email.value,
+        Consent: 'yes',
+        'Source page': location.pathname
+      }).then(showIrSuccess).catch(function (err) {
+        btn.disabled = false;
+        btn.innerHTML = label;
+        setError(irForm, err.message || 'Something went wrong. Please try again or email us directly.');
+      });
+    });
+  }
+
+  function showIrSuccess() {
+    if (!irForm) return;
+    var ok = document.createElement('div');
+    ok.className = 'ir-success';
+    ok.setAttribute('role', 'status');
+    ok.innerHTML = '<span aria-hidden="true">✓</span><span>Thank you — our Investor Relations team will email you the fact sheet shortly.</span>';
+    irForm.replaceWith(ok);
   }
 
   /* ---- count-up stats ---- */
