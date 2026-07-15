@@ -75,11 +75,11 @@ function alphatec_default_menu() {
 		'#agents'    => 'Compliance AI',
 		'#services'  => 'AI Services',
 		'#investor'  => 'Investors',
-		'#pricing'   => 'Pricing',
+		home_url( '/pricing/' )   => 'Pricing',
 	);
 	echo '<div class="navlinks-inner">';
 	foreach ( $items as $href => $label ) {
-		printf( '<a href="%s">%s</a>', esc_url( home_url( '/' ) . $href ), esc_html( $label ) );
+		printf( '<a href="%s">%s</a>', esc_url( $href ), esc_html( $label ) );
 	}
 	echo '</div>';
 }
