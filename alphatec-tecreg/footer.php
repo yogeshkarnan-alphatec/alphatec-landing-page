@@ -112,7 +112,7 @@ $demo_dz      = get_permalink( get_page_by_path( 'datenschutz' ) );
 				<a href="<?php echo esc_url( home_url( '/ai-services/' ) ); ?>">AI Services</a>
 				<a href="<?php echo esc_url( home_url( '/investor-relations/' ) ); ?>">Investor Relations</a>
 				<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Pricing</a>
-				<a href="mailto:investor.relation@alpha-tec.gmbh">Investor Contact</a>
+				<a href="mailto:investor.relations@alpha-tec.gmbh">Investor Contact</a>
 			</div>
 
 			<div class="foot-col">

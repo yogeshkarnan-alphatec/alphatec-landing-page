@@ -55,7 +55,7 @@ get_header();
 			<p>Dr. Thomas Krause, Anschrift wie oben.</p>
 
 			<h3>Investor Relations</h3>
-			<p>E-Mail: <a href="mailto:investor.relation@alpha-tec.gmbh">investor.relation@alpha-tec.gmbh</a></p>
+			<p>E-Mail: <a href="mailto:investor.relations@alpha-tec.gmbh">investor.relations@alpha-tec.gmbh</a></p>
 
 			<h2>Haftung f&uuml;r Inhalte</h2>
 			<p>Als Diensteanbieter sind wir gem&auml;&szlig; &sect; 7 Abs. 1 DDG f&uuml;r eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach &sect;&sect; 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, &uuml;bermittelte oder gespeicherte fremde Informationen zu &uuml;berwachen oder nach Umst&auml;nden zu forschen, die auf eine rechtswidrige T&auml;tigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unber&uuml;hrt.</p>

@@ -271,7 +271,7 @@ get_header();
 				<div class="lock">&#128274; Confidential</div>
 				<h3 style="margin-bottom:10px">Investor Fact Sheet</h3>
 				<p style="font-size:0.94rem; margin-bottom:22px">For investor discussion. Request password-protected access on the Investor Relations page.</p>
-				<p style="font-size:0.86rem">Investor Relations Team<br><a href="mailto:investor.relation@alpha-tec.gmbh" style="color:var(--red)">investor.relation@alpha-tec.gmbh</a></p>
+				<p style="font-size:0.86rem">Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
 			</div>
 		</div>
 	</div>

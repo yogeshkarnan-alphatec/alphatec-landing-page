@@ -88,7 +88,7 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 							</div>
 						<?php endif; ?>
 
-						<p style="font-size:0.86rem; margin-top:22px">Request access from our Investor Relations Team<br><a href="mailto:investor.relation@alpha-tec.gmbh" style="color:var(--red)">investor.relation@alpha-tec.gmbh</a></p>
+						<p style="font-size:0.86rem; margin-top:22px">Request access from our Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
 					</div>
 				</div>
 			</div>
@@ -140,8 +140,8 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 			<div class="right">
 				<h3 style="margin-bottom:10px">Contact Investor Relations</h3>
 				<p style="font-size:0.94rem; margin-bottom:18px">Get in touch to discuss the platform, trajectory and strategic options.</p>
-				<a class="btn primary block" href="mailto:investor.relation@alpha-tec.gmbh">Get in Touch <span class="arr" aria-hidden="true">&rarr;</span></a>
-				<p style="font-size:0.86rem; margin-top:16px"><a href="mailto:investor.relation@alpha-tec.gmbh" style="color:var(--red)">investor.relation@alpha-tec.gmbh</a></p>
+				<a class="btn primary block" href="mailto:investor.relations@alpha-tec.gmbh">Get in Touch <span class="arr" aria-hidden="true">&rarr;</span></a>
+				<p style="font-size:0.86rem; margin-top:16px"><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
 			</div>
 		</div>
 	</div>

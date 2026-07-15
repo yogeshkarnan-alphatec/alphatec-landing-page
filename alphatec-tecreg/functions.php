@@ -114,7 +114,7 @@ function alphatec_ir_notify_email() {
 	if ( '' !== $opt && is_email( $opt ) ) {
 		return $opt;
 	}
-	return 'investor.relation@alpha-tec.gmbh';
+	return 'investor.relations@alpha-tec.gmbh';
 }
 
 /**
@@ -431,7 +431,7 @@ function alphatec_customize_register( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'alphatec_ir_notify_email', array(
 		'label'       => __( 'Lead notification email', 'alphatec' ),
-		'description' => __( 'Where download notifications are sent. Defaults to investor.relation@alpha-tec.gmbh.', 'alphatec' ),
+		'description' => __( 'Where download notifications are sent. Defaults to investor.relations@alpha-tec.gmbh.', 'alphatec' ),
 		'section'     => 'alphatec_ir',
 		'type'        => 'email',
 	) );
