@@ -1,0 +1,451 @@
+<?php
+/**
+ * ALPHATEC TecReg theme setup.
+ *
+ * @package alphatec
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'ALPHATEC_VERSION', '0.1.0' );
+
+/**
+ * Theme supports and nav menus.
+ */
+function alphatec_setup() {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'custom-logo', array( 'height' => 40, 'width' => 160, 'flex-height' => true, 'flex-width' => true ) );
+
+	register_nav_menus( array(
+		'primary' => __( 'Primary Navigation', 'alphatec' ),
+		'footer'  => __( 'Footer Navigation', 'alphatec' ),
+	) );
+}
+add_action( 'after_setup_theme', 'alphatec_setup' );
+
+/**
+ * Enqueue styles and scripts.
+ */
+function alphatec_assets() {
+	$dir = get_stylesheet_directory();
+	$uri = get_stylesheet_directory_uri();
+
+	// Main stylesheet (versioned by file mtime so cache busts on edit).
+	$css_path = $dir . '/assets/css/main.css';
+	$css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : ALPHATEC_VERSION;
+	wp_enqueue_style( 'alphatec-main', $uri . '/assets/css/main.css', array(), $css_ver );
+
+	// Required theme stylesheet (header only).
+	wp_enqueue_style( 'alphatec-style', get_stylesheet_uri(), array( 'alphatec-main' ), ALPHATEC_VERSION );
+
+	$js_path = $dir . '/assets/js/main.js';
+	$js_ver  = file_exists( $js_path ) ? filemtime( $js_path ) : ALPHATEC_VERSION;
+	wp_enqueue_script( 'alphatec-main', $uri . '/assets/js/main.js', array(), $js_ver, true );
+}
+add_action( 'wp_enqueue_scripts', 'alphatec_assets' );
+
+/**
+ * Small helper: render a CTA button.
+ *
+ * @param string $label Button text.
+ * @param string $href  Link target.
+ * @param string $style One of: primary, ghost, ''.
+ */
+function alphatec_btn( $label, $href = '#', $style = '' ) {
+	$class = trim( 'btn ' . $style );
+	printf(
+		'<a class="%1$s" href="%2$s">%3$s%4$s</a>',
+		esc_attr( $class ),
+		esc_url( $href ),
+		esc_html( $label ),
+		( 'primary' === $style ) ? ' <span class="arr" aria-hidden="true">&rarr;</span>' : ''
+	);
+}
+
+/**
+ * Fallback primary menu when no menu is assigned in Appearance → Menus.
+ */
+function alphatec_default_menu() {
+	$items = array(
+		'#platform'  => 'Platform',
+		'#agents'    => 'Compliance AI',
+		'#services'  => 'AI Services',
+		'#investor'  => 'Investors',
+		'#pricing'   => 'Pricing',
+	);
+	echo '<div class="navlinks-inner">';
+	foreach ( $items as $href => $label ) {
+		printf( '<a href="%s">%s</a>', esc_url( home_url( '/' ) . $href ), esc_html( $label ) );
+	}
+	echo '</div>';
+}
+
+/**
+ * Investor Relations — email-gated fact sheet download.
+ *
+ * The visitor enters their email (+ consent) to download the fact sheet.
+ * Each request is stored as a private "Fact-sheet lead" (Dashboard → Fact-sheet
+ * Leads, CSV-exportable) and a notification is emailed to the IR team.
+ *
+ * Set the uploaded PDF URL in Appearance → Customize → Investor Relations,
+ * or via a constant in wp-config.php:
+ *   define( 'ALPHATEC_IR_FACTSHEET_URL', 'https://.../fact-sheet.pdf' );
+ */
+function alphatec_ir_factsheet_url() {
+	if ( defined( 'ALPHATEC_IR_FACTSHEET_URL' ) && ALPHATEC_IR_FACTSHEET_URL ) {
+		return ALPHATEC_IR_FACTSHEET_URL;
+	}
+	return get_option( 'alphatec_ir_factsheet_url', '' );
+}
+
+/**
+ * Recipient for lead notifications. Defaults to the IR mailbox, overridable
+ * in the Customizer or via the ALPHATEC_IR_NOTIFY constant.
+ */
+function alphatec_ir_notify_email() {
+	if ( defined( 'ALPHATEC_IR_NOTIFY' ) && ALPHATEC_IR_NOTIFY ) {
+		return ALPHATEC_IR_NOTIFY;
+	}
+	$opt = get_option( 'alphatec_ir_notify_email', '' );
+	if ( '' !== $opt && is_email( $opt ) ) {
+		return $opt;
+	}
+	return 'investor.relation@alpha-tec.gmbh';
+}
+
+/**
+ * Register the private CPT that stores captured fact-sheet leads.
+ */
+function alphatec_register_lead_cpt() {
+	register_post_type( 'alphatec_lead', array(
+		'labels' => array(
+			'name'          => __( 'Fact-sheet Leads', 'alphatec' ),
+			'singular_name' => __( 'Fact-sheet Lead', 'alphatec' ),
+			'menu_name'     => __( 'Fact-sheet Leads', 'alphatec' ),
+		),
+		'public'             => false,
+		'show_ui'            => true,
+		'show_in_menu'       => true,
+		'menu_icon'          => 'dashicons-email-alt',
+		'menu_position'      => 26,
+		'capability_type'    => 'post',
+		'capabilities'       => array( 'create_posts' => 'do_not_allow' ), // Leads are only created by the form.
+		'map_meta_cap'       => true,
+		'supports'           => array( 'title' ),
+		'exclude_from_search'=> true,
+		'has_archive'        => false,
+		'rewrite'            => false,
+	) );
+}
+add_action( 'init', 'alphatec_register_lead_cpt' );
+
+/**
+ * Admin list columns for leads: Email · Consent · Source · Date.
+ */
+function alphatec_lead_columns( $cols ) {
+	return array(
+		'cb'        => isset( $cols['cb'] ) ? $cols['cb'] : '<input type="checkbox" />',
+		'title'     => __( 'Email', 'alphatec' ),
+		'kind'      => __( 'Type', 'alphatec' ),
+		'lead_name' => __( 'Name', 'alphatec' ),
+		'company'   => __( 'Company', 'alphatec' ),
+		'consent'   => __( 'Consent', 'alphatec' ),
+		'source'    => __( 'Source page', 'alphatec' ),
+		'date'      => __( 'Date', 'alphatec' ),
+	);
+}
+add_filter( 'manage_alphatec_lead_posts_columns', 'alphatec_lead_columns' );
+
+function alphatec_lead_column_content( $col, $post_id ) {
+	if ( 'consent' === $col ) {
+		echo get_post_meta( $post_id, 'consent', true ) ? '&#10003; ' . esc_html__( 'Yes', 'alphatec' ) : '&mdash;';
+	} elseif ( 'source' === $col ) {
+		$src = get_post_meta( $post_id, 'source', true );
+		echo $src ? esc_html( $src ) : '&mdash;';
+	} elseif ( 'kind' === $col ) {
+		$kind = get_post_meta( $post_id, 'kind', true );
+		echo esc_html( 'demo' === $kind ? __( 'Demo request', 'alphatec' ) : __( 'Fact sheet', 'alphatec' ) );
+	} elseif ( 'lead_name' === $col ) {
+		$n = get_post_meta( $post_id, 'name', true );
+		echo $n ? esc_html( $n ) : '&mdash;';
+	} elseif ( 'company' === $col ) {
+		$c = get_post_meta( $post_id, 'company', true );
+		echo $c ? esc_html( $c ) : '&mdash;';
+	}
+}
+add_action( 'manage_alphatec_lead_posts_custom_column', 'alphatec_lead_column_content', 10, 2 );
+
+/**
+ * "Export CSV" button on the leads list screen.
+ */
+function alphatec_lead_export_button() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-alphatec_lead' !== $screen->id ) {
+		return;
+	}
+	$url = wp_nonce_url( admin_url( 'edit.php?post_type=alphatec_lead&alphatec_export=1' ), 'alphatec_export_leads' );
+	printf(
+		'<a href="%s" class="page-title-action">%s</a>',
+		esc_url( $url ),
+		esc_html__( 'Export CSV', 'alphatec' )
+	);
+}
+add_action( 'admin_notices', 'alphatec_lead_export_button' );
+
+/**
+ * Stream all leads as a CSV download (admin only, nonce-protected).
+ */
+function alphatec_lead_export_csv() {
+	if ( empty( $_GET['alphatec_export'] ) || ! is_admin() ) {
+		return;
+	}
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'Insufficient permissions.', 'alphatec' ) );
+	}
+	check_admin_referer( 'alphatec_export_leads' );
+
+	$leads = get_posts( array(
+		'post_type'      => 'alphatec_lead',
+		'post_status'    => 'private',
+		'posts_per_page' => -1,
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+	) );
+
+	nocache_headers();
+	header( 'Content-Type: text/csv; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename=alphatec-leads-' . gmdate( 'Y-m-d' ) . '.csv' );
+
+	$out = fopen( 'php://output', 'w' );
+	fputs( $out, "\xEF\xBB\xBF" ); // UTF-8 BOM for Excel.
+	fputcsv( $out, array( 'Email', 'Type', 'Name', 'Company', 'Consent', 'Source page', 'Date (UTC)' ) );
+	foreach ( $leads as $lead ) {
+		$kind = get_post_meta( $lead->ID, 'kind', true );
+		fputcsv( $out, array(
+			$lead->post_title,
+			$kind ? $kind : 'factsheet',
+			get_post_meta( $lead->ID, 'name', true ),
+			get_post_meta( $lead->ID, 'company', true ),
+			get_post_meta( $lead->ID, 'consent', true ) ? 'yes' : 'no',
+			get_post_meta( $lead->ID, 'source', true ),
+			get_gmt_from_date( $lead->post_date ),
+		) );
+	}
+	fclose( $out );
+	exit;
+}
+add_action( 'admin_init', 'alphatec_lead_export_csv' );
+
+/**
+ * Store a captured lead and notify the IR team.
+ */
+function alphatec_ir_record_lead( $email, $source ) {
+	$post_id = wp_insert_post( array(
+		'post_type'   => 'alphatec_lead',
+		'post_title'  => $email,
+		'post_status' => 'private',
+	), true );
+
+	if ( is_wp_error( $post_id ) || ! $post_id ) {
+		return;
+	}
+	update_post_meta( $post_id, 'consent', 1 );
+	update_post_meta( $post_id, 'source', $source );
+	update_post_meta( $post_id, 'kind', 'factsheet' );
+
+	$to      = alphatec_ir_notify_email();
+	$subject = sprintf( '[%s] Fact-sheet download: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
+	$body    = sprintf(
+		"A visitor requested the investor fact sheet.\n\nEmail: %s\nConsent: yes\nSource: %s\nTime (UTC): %s\n\nManage leads: %s",
+		$email,
+		$source,
+		gmdate( 'Y-m-d H:i:s' ),
+		admin_url( 'edit.php?post_type=alphatec_lead' )
+	);
+	wp_mail( $to, $subject, $body );
+}
+
+/**
+ * Endpoint: POST an email (+ consent) to any page with ?ir_download=1.
+ * On success, records the lead, notifies IR, and redirects to the PDF.
+ */
+function alphatec_handle_ir_download() {
+	if ( ! isset( $_POST['ir_nonce'] ) || ! isset( $_POST['ir_email'] ) ) {
+		return;
+	}
+	$back = wp_get_referer() ?: home_url( '/investor-relations/' );
+
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ir_nonce'] ) ), 'alphatec_ir' ) ) {
+		wp_safe_redirect( add_query_arg( 'ir_error', 'nonce', $back ) );
+		exit;
+	}
+
+	// Honeypot: real users leave this empty; bots fill it. Silently bounce.
+	if ( ! empty( $_POST['ir_company'] ) ) {
+		wp_safe_redirect( $back );
+		exit;
+	}
+
+	$email = sanitize_email( wp_unslash( $_POST['ir_email'] ) );
+	if ( ! is_email( $email ) ) {
+		wp_safe_redirect( add_query_arg( 'ir_error', 'email', $back ) );
+		exit;
+	}
+	if ( empty( $_POST['ir_consent'] ) ) {
+		wp_safe_redirect( add_query_arg( 'ir_error', 'consent', $back ) );
+		exit;
+	}
+
+	$url = alphatec_ir_factsheet_url();
+	if ( ! $url ) {
+		wp_safe_redirect( add_query_arg( 'ir_error', 'unset', $back ) );
+		exit;
+	}
+
+	alphatec_ir_record_lead( $email, wp_parse_url( $back, PHP_URL_PATH ) ?: '/' );
+
+	wp_safe_redirect( esc_url_raw( $url ) );
+	exit;
+}
+add_action( 'template_redirect', 'alphatec_handle_ir_download' );
+
+/**
+ * Recipient for demo / contact-request notifications.
+ * Overridable via the Customizer or the ALPHATEC_DEMO_NOTIFY constant;
+ * defaults to the WordPress admin email.
+ */
+function alphatec_demo_notify_email() {
+	if ( defined( 'ALPHATEC_DEMO_NOTIFY' ) && ALPHATEC_DEMO_NOTIFY ) {
+		return ALPHATEC_DEMO_NOTIFY;
+	}
+	$opt = get_option( 'alphatec_demo_notify_email', '' );
+	if ( '' !== $opt && is_email( $opt ) ) {
+		return $opt;
+	}
+	return get_option( 'admin_email' );
+}
+
+/**
+ * Store a demo/contact request as a lead and notify the team.
+ */
+function alphatec_record_demo_lead( $email, $name, $company, $source ) {
+	$post_id = wp_insert_post( array(
+		'post_type'   => 'alphatec_lead',
+		'post_title'  => $email,
+		'post_status' => 'private',
+	), true );
+	if ( is_wp_error( $post_id ) || ! $post_id ) {
+		return;
+	}
+	update_post_meta( $post_id, 'consent', 1 );
+	update_post_meta( $post_id, 'source', $source );
+	update_post_meta( $post_id, 'kind', 'demo' );
+	update_post_meta( $post_id, 'name', $name );
+	update_post_meta( $post_id, 'company', $company );
+
+	$to      = alphatec_demo_notify_email();
+	$subject = sprintf( '[%s] Demo request: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
+	$body    = sprintf(
+		"New demo request.\n\nName: %s\nCompany: %s\nEmail: %s\nConsent: yes\nSource: %s\nTime (UTC): %s\n\nManage leads: %s",
+		$name ? $name : '—',
+		$company ? $company : '—',
+		$email,
+		$source,
+		gmdate( 'Y-m-d H:i:s' ),
+		admin_url( 'edit.php?post_type=alphatec_lead' )
+	);
+	wp_mail( $to, $subject, $body );
+}
+
+/**
+ * Endpoint: POST the demo form. Validates, records the lead, notifies the
+ * team, then redirects back to #demo with a success or error flag.
+ */
+function alphatec_handle_demo_request() {
+	if ( ! isset( $_POST['demo_nonce'] ) || ! isset( $_POST['demo_email'] ) ) {
+		return;
+	}
+	$base = wp_get_referer() ?: home_url( '/' );
+	$base = remove_query_arg( array( 'demo_ok', 'demo_error' ), $base );
+
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['demo_nonce'] ) ), 'alphatec_demo' ) ) {
+		wp_safe_redirect( add_query_arg( 'demo_error', 'nonce', $base ) . '#demo' );
+		exit;
+	}
+
+	// Honeypot: bots fill the hidden "website" field.
+	if ( ! empty( $_POST['demo_website'] ) ) {
+		wp_safe_redirect( $base . '#demo' );
+		exit;
+	}
+
+	$email   = sanitize_email( wp_unslash( $_POST['demo_email'] ) );
+	$name    = isset( $_POST['demo_name'] ) ? sanitize_text_field( wp_unslash( $_POST['demo_name'] ) ) : '';
+	$company = isset( $_POST['demo_company'] ) ? sanitize_text_field( wp_unslash( $_POST['demo_company'] ) ) : '';
+
+	if ( ! is_email( $email ) ) {
+		wp_safe_redirect( add_query_arg( 'demo_error', 'email', $base ) . '#demo' );
+		exit;
+	}
+	if ( empty( $_POST['demo_consent'] ) ) {
+		wp_safe_redirect( add_query_arg( 'demo_error', 'consent', $base ) . '#demo' );
+		exit;
+	}
+
+	alphatec_record_demo_lead( $email, $name, $company, wp_parse_url( $base, PHP_URL_PATH ) ?: '/' );
+
+	wp_safe_redirect( add_query_arg( 'demo_ok', '1', $base ) . '#demo' );
+	exit;
+}
+add_action( 'template_redirect', 'alphatec_handle_demo_request' );
+
+/**
+ * Register Customizer settings for IR (fact-sheet URL + notification email).
+ */
+function alphatec_customize_register( $wp_customize ) {
+	$wp_customize->add_section( 'alphatec_ir', array(
+		'title'    => __( 'Investor Relations', 'alphatec' ),
+		'priority' => 130,
+	) );
+
+	$wp_customize->add_setting( 'alphatec_ir_factsheet_url', array(
+		'type'              => 'option',
+		'sanitize_callback' => 'esc_url_raw',
+		'capability'        => 'manage_options',
+	) );
+	$wp_customize->add_control( 'alphatec_ir_factsheet_url', array(
+		'label'       => __( 'Fact sheet file URL', 'alphatec' ),
+		'description' => __( 'Upload the PDF in Media, then paste its URL here. The download form appears once this is set.', 'alphatec' ),
+		'section'     => 'alphatec_ir',
+		'type'        => 'url',
+	) );
+
+	$wp_customize->add_setting( 'alphatec_ir_notify_email', array(
+		'type'              => 'option',
+		'sanitize_callback' => 'sanitize_email',
+		'capability'        => 'manage_options',
+	) );
+	$wp_customize->add_control( 'alphatec_ir_notify_email', array(
+		'label'       => __( 'Lead notification email', 'alphatec' ),
+		'description' => __( 'Where download notifications are sent. Defaults to investor.relation@alpha-tec.gmbh.', 'alphatec' ),
+		'section'     => 'alphatec_ir',
+		'type'        => 'email',
+	) );
+
+	$wp_customize->add_setting( 'alphatec_demo_notify_email', array(
+		'type'              => 'option',
+		'sanitize_callback' => 'sanitize_email',
+		'capability'        => 'manage_options',
+	) );
+	$wp_customize->add_control( 'alphatec_demo_notify_email', array(
+		'label'       => __( 'Demo request notification email', 'alphatec' ),
+		'description' => __( 'Where "Request a Demo" submissions are sent. Defaults to the site admin email.', 'alphatec' ),
+		'section'     => 'alphatec_ir',
+		'type'        => 'email',
+	) );
+}
+add_action( 'customize_register', 'alphatec_customize_register' );

@@ -1,0 +1,89 @@
+# ALPHATEC TecReg — WordPress theme
+
+Custom marketing theme for **ALPHA Compliance Hub** and **ALPHATEC AI Services**.
+Premium, minimalist "TecReg OS" design language (Linear / Palantir inspired), dark + light,
+with animated compliance diagrams. Classic PHP theme (no page builder required).
+
+Theme folder: `alphatec-tecreg/`
+
+---
+
+## What's included
+
+| File | Purpose |
+|------|---------|
+| `front-page.php` | Homepage (hero, dual positioning, platform modules, AI agents, lifecycle, benefits, live stats, integration diagram, AI Services teaser, investor teaser) |
+| `template-ach.php` | **ACH — Compliance Hub** page: Product List / Certify / Predictive Management with product-page example diagrams |
+| `template-ai-services.php` | **ALPHATEC AI Services** page: data→prediction flow, enterprise-integration diagram, "What We Build" |
+| `template-investor-relations.php` | **Investor Relations** page + **password-protected fact-sheet download** + trajectory table |
+| `template-pricing.php` | **Pricing** page structure + CTA (prices intentionally left empty) |
+| `template-impressum.php` | **Impressum** (business/legal details, transferred from the old site) |
+| `template-privacy.php` | **Datenschutz / Privacy Policy** (transferred from the old site; GA/Maps flagged for review) |
+| `header.php` / `footer.php` | Shared shell; footer holds legal links + mandatory funding-logo placeholders |
+| `assets/css/main.css` | All styles |
+| `assets/js/main.js` | Theme toggle, scroll reveals, stat count-up, ambient knowledge-graph canvas |
+
+---
+
+## Install
+
+1. Zip the `alphatec-tecreg` folder (or copy it to `wp-content/themes/alphatec-tecreg`).
+2. WordPress admin → **Appearance → Themes → Add New → Upload Theme** → activate **ALPHATEC TecReg**.
+
+## Required page setup (one-time)
+
+The templates link to each other by URL slug, so create these **Pages** and assign the matching
+*Template* (Page → Page Attributes → Template), then set the slug (Permalink):
+
+| Page title | Template | Slug |
+|-----------|----------|------|
+| Home | *(default)* — set as front page below | — |
+| ALPHA Compliance Hub | ACH — Compliance Hub | `alpha-compliance-hub` |
+| ALPHATEC AI Services | ALPHATEC AI Services | `ai-services` |
+| Investor Relations | Investor Relations | `investor-relations` |
+| Pricing | Pricing | `pricing` |
+| Impressum | Impressum | `impressum` |
+| Datenschutz | Datenschutz / Privacy Policy | `datenschutz` |
+
+Then:
+- **Settings → Reading → Your homepage displays → A static page → Homepage = Home.**
+  (The homepage design comes from `front-page.php` automatically.)
+- **Appearance → Menus →** create a "Primary Navigation" menu (Platform, AI Services, Investors, Pricing…) and assign it to the *Primary Navigation* location. Without a menu, a sensible default is shown.
+
+## Investor fact-sheet (password-protected download)
+
+Set both of these — **Appearance → Customize → Investor Relations**:
+- **Fact sheet file URL** — upload the PDF in Media, paste its URL.
+- **Fact sheet password** — the shared password investors type in.
+
+Or define in `wp-config.php`:
+```php
+define( 'ALPHATEC_IR_PASSWORD', 'your-password' );
+define( 'ALPHATEC_IR_FACTSHEET_URL', 'https://.../alphatec-fact-sheet.pdf' );
+```
+The download form only appears once both are configured; on wrong password the user is bounced back with an error notice. (For stronger protection, store the PDF outside the web root and stream it — ask and I'll wire that up.)
+
+---
+
+## ⚠️ Before launch — action items
+
+1. **Funding logos — done.** Both official assets are wired into `footer.php`:
+   `assets/img/efre-esf-eu-sachsen.png` (EU *Kofinanziert* + *Freistaat Sachsen*) and
+   `assets/img/bsfz-siegel-2026.svg` (BSFZ FuE-Siegel 2026). Update the BSFZ seal each year when the
+   new-year version is issued.
+2. **Legal review.** Impressum + Datenschutz were transferred from the old site. Verify the CEO,
+   phone, tax IDs and register entries, and have the privacy policy reviewed. The **Google Analytics**
+   and **Google Maps** sections are marked — keep only if those services are actually used, and add a
+   consent banner if so.
+3. **Investor projections.** The trajectory table on the IR page contains confidential forward-looking
+   figures from the fact sheet — confirm whether they may appear publicly or should stay in the gated PDF only.
+4. **Pricing** is intentionally empty — fill tiers when content is ready.
+5. **Fonts.** Uses a refined system-font stack (SF Pro / Segoe). If you want a specific brand webfont
+   (e.g. the one on the current site), send the files and I'll self-host them.
+6. **Images / AI graphics.** The brief asks for AI-generated graphics; the current diagrams are
+   hand-built animated SVG (crisp, lightweight, no stock photos). Swap/extend as desired.
+
+## Notes
+- No external requests — all CSS/JS is local; no CDN, no tracking by default.
+- Respects `prefers-reduced-motion` and `prefers-color-scheme`; theme toggle persists per browser.
+- Designed against the standalone HTML proof in the Claude artifact (homepage visual reference).
