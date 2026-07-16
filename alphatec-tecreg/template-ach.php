@@ -17,7 +17,6 @@ get_header();
 		<div class="hero-cta">
 			<?php
 			alphatec_btn( 'Request Demo', '#demo', 'primary' );
-			alphatec_btn( 'Talk to an ACH Expert', '#demo', 'ghost' );
 			?>
 		</div>
 	</div>
