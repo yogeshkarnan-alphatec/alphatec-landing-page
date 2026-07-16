@@ -85,22 +85,13 @@ function alphatec_default_menu() {
 }
 
 /**
- * Investor Relations — email-gated fact sheet download.
+ * Investor Relations — fact sheet request.
  *
- * The visitor enters their email (+ consent) to download the fact sheet.
- * Each request is stored as a private "Fact-sheet lead" (Dashboard → Fact-sheet
- * Leads, CSV-exportable) and a notification is emailed to the IR team.
- *
- * Set the uploaded PDF URL in Appearance → Customize → Investor Relations,
- * or via a constant in wp-config.php:
- *   define( 'ALPHATEC_IR_FACTSHEET_URL', 'https://.../fact-sheet.pdf' );
+ * The visitor enters their email (+ consent) to request the fact sheet. Each
+ * request is stored as a private "Fact-sheet lead" (Dashboard → Fact-sheet
+ * Leads, CSV-exportable) and a notification is emailed to the IR team, who
+ * vet the request and send the PDF by hand. Nothing is delivered automatically.
  */
-function alphatec_ir_factsheet_url() {
-	if ( defined( 'ALPHATEC_IR_FACTSHEET_URL' ) && ALPHATEC_IR_FACTSHEET_URL ) {
-		return ALPHATEC_IR_FACTSHEET_URL;
-	}
-	return get_option( 'alphatec_ir_factsheet_url', '' );
-}
 
 /**
  * Recipient for lead notifications. Defaults to the IR mailbox, overridable
@@ -258,9 +249,9 @@ function alphatec_ir_record_lead( $email, $source ) {
 	update_post_meta( $post_id, 'kind', 'factsheet' );
 
 	$to      = alphatec_ir_notify_email();
-	$subject = sprintf( '[%s] Fact-sheet download: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
+	$subject = sprintf( '[%s] Fact-sheet request: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
 	$body    = sprintf(
-		"A visitor requested the investor fact sheet.\n\nEmail: %s\nConsent: yes\nSource: %s\nTime (UTC): %s\n\nManage leads: %s",
+		"A visitor requested the investor fact sheet. Vet the request and send the PDF to them directly.\n\nEmail: %s\nConsent: yes\nSource: %s\nTime (UTC): %s\n\nManage leads: %s",
 		$email,
 		$source,
 		gmdate( 'Y-m-d H:i:s' ),
@@ -270,14 +261,16 @@ function alphatec_ir_record_lead( $email, $source ) {
 }
 
 /**
- * Endpoint: POST an email (+ consent) to any page with ?ir_download=1.
- * On success, records the lead, notifies IR, and redirects to the PDF.
+ * Endpoint: POST an email (+ consent) to any page with ?ir_request=1.
+ * On success, records the lead, notifies IR, and returns to the page with a
+ * confirmation. The fact sheet itself is sent manually by the IR team.
  */
-function alphatec_handle_ir_download() {
+function alphatec_handle_ir_request() {
 	if ( ! isset( $_POST['ir_nonce'] ) || ! isset( $_POST['ir_email'] ) ) {
 		return;
 	}
 	$back = wp_get_referer() ?: home_url( '/investor-relations/' );
+	$back = remove_query_arg( array( 'ir_ok', 'ir_error' ), $back );
 
 	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ir_nonce'] ) ), 'alphatec_ir' ) ) {
 		wp_safe_redirect( add_query_arg( 'ir_error', 'nonce', $back ) );
@@ -300,18 +293,12 @@ function alphatec_handle_ir_download() {
 		exit;
 	}
 
-	$url = alphatec_ir_factsheet_url();
-	if ( ! $url ) {
-		wp_safe_redirect( add_query_arg( 'ir_error', 'unset', $back ) );
-		exit;
-	}
-
 	alphatec_ir_record_lead( $email, wp_parse_url( $back, PHP_URL_PATH ) ?: '/' );
 
-	wp_safe_redirect( esc_url_raw( $url ) );
+	wp_safe_redirect( add_query_arg( 'ir_ok', '1', $back ) );
 	exit;
 }
-add_action( 'template_redirect', 'alphatec_handle_ir_download' );
+add_action( 'template_redirect', 'alphatec_handle_ir_request' );
 
 /**
  * Recipient for demo / contact-request notifications.
@@ -404,24 +391,12 @@ function alphatec_handle_demo_request() {
 add_action( 'template_redirect', 'alphatec_handle_demo_request' );
 
 /**
- * Register Customizer settings for IR (fact-sheet URL + notification email).
+ * Register Customizer settings for IR / demo notification emails.
  */
 function alphatec_customize_register( $wp_customize ) {
 	$wp_customize->add_section( 'alphatec_ir', array(
 		'title'    => __( 'Investor Relations', 'alphatec' ),
 		'priority' => 130,
-	) );
-
-	$wp_customize->add_setting( 'alphatec_ir_factsheet_url', array(
-		'type'              => 'option',
-		'sanitize_callback' => 'esc_url_raw',
-		'capability'        => 'manage_options',
-	) );
-	$wp_customize->add_control( 'alphatec_ir_factsheet_url', array(
-		'label'       => __( 'Fact sheet file URL', 'alphatec' ),
-		'description' => __( 'Upload the PDF in Media, then paste its URL here. The download form appears once this is set.', 'alphatec' ),
-		'section'     => 'alphatec_ir',
-		'type'        => 'url',
 	) );
 
 	$wp_customize->add_setting( 'alphatec_ir_notify_email', array(
@@ -431,7 +406,7 @@ function alphatec_customize_register( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'alphatec_ir_notify_email', array(
 		'label'       => __( 'Lead notification email', 'alphatec' ),
-		'description' => __( 'Where download notifications are sent. Defaults to investor.relations@alpha-tec.gmbh.', 'alphatec' ),
+		'description' => __( 'Where fact-sheet requests are sent. Defaults to investor.relations@alpha-tec.gmbh.', 'alphatec' ),
 		'section'     => 'alphatec_ir',
 		'type'        => 'email',
 	) );

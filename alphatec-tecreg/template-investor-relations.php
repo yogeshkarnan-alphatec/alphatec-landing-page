@@ -1,19 +1,18 @@
 <?php
 /**
  * Template Name: Investor Relations
- * Description: IR area — thesis, trajectory, and password-protected fact-sheet download.
+ * Description: IR area — thesis, trajectory, and email-gated fact-sheet request.
  *
  * @package alphatec
  */
 get_header();
 
-$factsheet_configured = ( '' !== alphatec_ir_factsheet_url() );
+$ir_ok      = isset( $_GET['ir_ok'] );
 $ir_error   = isset( $_GET['ir_error'] ) ? sanitize_key( wp_unslash( $_GET['ir_error'] ) ) : '';
 $ir_errors  = array(
 	'email'   => __( 'Please enter a valid email address.', 'alphatec' ),
 	'consent' => __( 'Please tick the consent box to receive the fact sheet.', 'alphatec' ),
 	'nonce'   => __( 'Your session expired. Please try again.', 'alphatec' ),
-	'unset'   => __( 'The fact sheet is not available yet. Please contact Investor Relations.', 'alphatec' ),
 );
 $ir_error_msg  = isset( $ir_errors[ $ir_error ] ) ? $ir_errors[ $ir_error ] : '';
 $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
@@ -50,16 +49,22 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 				</div>
 			</div>
 
-			<!-- FACT SHEET DOWNLOAD -->
+			<!-- FACT SHEET REQUEST -->
 			<div class="reveal">
 				<div class="inv" style="grid-template-columns:1fr">
 					<div class="right" style="padding:36px; border-left:0">
 						<div class="lock">&#128274; Confidential &middot; Email required</div>
 						<h3 style="margin-bottom:10px; font-size:1.4rem">Investor Fact Sheet</h3>
-						<p style="font-size:0.94rem; margin-bottom:8px">Confidential &mdash; for investor discussion (current: Q2 2026). Enter your email to receive the fact sheet.</p>
+						<p style="font-size:0.94rem; margin-bottom:8px">Confidential &mdash; for investor discussion (current: Q2 2026). Request the fact sheet and our IR team will send it to you.</p>
 
-						<?php if ( $factsheet_configured ) : ?>
-							<form class="ir-form" method="post" action="<?php echo esc_url( add_query_arg( 'ir_download', '1', get_permalink() ) ); ?>">
+						<?php if ( $ir_ok ) : ?>
+							<div class="ir-success" role="status">
+								<div class="ir-success__mark" aria-hidden="true">&#10003;</div>
+								<h3>Thank you &mdash; request received.</h3>
+								<p>Our Investor Relations team will review your request and send the fact sheet to the email you provided.</p>
+							</div>
+						<?php else : ?>
+							<form class="ir-form" method="post" action="<?php echo esc_url( add_query_arg( 'ir_request', '1', get_permalink() ) ); ?>">
 								<?php wp_nonce_field( 'alphatec_ir', 'ir_nonce' ); ?>
 								<label class="screen-reader-text" for="ir_email">Your email address</label>
 								<input type="email" id="ir_email" name="ir_email" placeholder="you@company.com" required autocomplete="email" value="<?php echo isset( $_POST['ir_email'] ) ? esc_attr( sanitize_email( wp_unslash( $_POST['ir_email'] ) ) ) : ''; ?>">
@@ -81,11 +86,6 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 								<?php endif; ?>
 							</form>
 							<p style="font-size:0.8rem; color:var(--ink-2); margin-top:10px">We&rsquo;ll email you the fact sheet and may follow up. No newsletter, unsubscribe anytime.</p>
-						<?php else : ?>
-							<div class="review-note" style="border-color:var(--warn); margin-top:14px">
-								<b>Setup required:</b> add the fact-sheet PDF URL in
-								<em>Appearance &rarr; Customize &rarr; Investor Relations</em> (or via <code>ALPHATEC_IR_FACTSHEET_URL</code> in wp-config.php). The download form appears here once it is set.
-							</div>
 						<?php endif; ?>
 
 						<p style="font-size:0.86rem; margin-top:22px">Request access from our Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>

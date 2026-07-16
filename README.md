@@ -50,18 +50,25 @@ Then:
   (The homepage design comes from `front-page.php` automatically.)
 - **Appearance → Menus →** create a "Primary Navigation" menu (Platform, AI Services, Investors, Pricing…) and assign it to the *Primary Navigation* location. Without a menu, a sensible default is shown.
 
-## Investor fact-sheet (password-protected download)
+## Investor fact-sheet (request form)
 
-Set both of these — **Appearance → Customize → Investor Relations**:
-- **Fact sheet file URL** — upload the PDF in Media, paste its URL.
-- **Fact sheet password** — the shared password investors type in.
+The form on the Investor Relations page captures an email + consent, stores it
+under **Dashboard → Fact-sheet Leads** (CSV-exportable) and emails a
+notification. **Nothing is delivered automatically** — the IR team vets each
+request and sends the PDF by hand. No setup is required for the form to appear.
+
+Notification recipients — **Appearance → Customize → Investor Relations**:
+- **Lead notification email** — fact-sheet requests. Defaults to `investor.relations@alpha-tec.gmbh`.
+- **Demo request notification email** — "Request a Demo" submissions. Defaults to the site admin email.
 
 Or define in `wp-config.php`:
 ```php
-define( 'ALPHATEC_IR_PASSWORD', 'your-password' );
-define( 'ALPHATEC_IR_FACTSHEET_URL', 'https://.../alphatec-fact-sheet.pdf' );
+define( 'ALPHATEC_IR_NOTIFY', 'investor.relations@alpha-tec.gmbh' );
+define( 'ALPHATEC_DEMO_NOTIFY', 'sales@alpha-tec.gmbh' );
 ```
-The download form only appears once both are configured; on wrong password the user is bounced back with an error notice. (For stronger protection, store the PDF outside the web root and stream it — ask and I'll wire that up.)
+
+Both forms depend on the site being able to send mail (`wp_mail`). If notifications
+don't arrive, configure SMTP — leads are still recorded in the dashboard either way.
 
 ---
 
