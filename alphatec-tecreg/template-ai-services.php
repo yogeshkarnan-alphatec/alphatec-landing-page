@@ -145,12 +145,11 @@ get_header();
 <section id="strategy" class="pricing-cta band">
 	<div class="wrap">
 		<div class="box reveal" style="background:var(--bg-2)">
-			<p class="eyebrow center">Book an AI Strategy Session</p>
-			<h2 style="margin:8px auto 16px; max-width:24ch">Discover how AI can transform regulatory and technical compliance.</h2>
-			<p style="max-width:56ch; margin:0 auto 28px">Explore how AI can reduce compliance effort, improve visibility, and accelerate data processing &mdash; then see what's possible at scale.</p>
+			<p class="eyebrow center">Turn Data Into Decisions.</p>
+			<h2 style="margin:8px auto 16px; max-width:24ch">Ready to Build Intelligence?</h2>
+			<p style="max-width:56ch; margin:0 auto 28px">Partner with ALPHATEC to create AI-powered systems that improve efficiency, increase transparency and accelerate business performance.</p>
 			<div class="hero-cta" style="justify-content:center">
-				<?php alphatec_btn( 'Book a Session', '#demo', 'primary' ); ?>
-				<?php alphatec_btn( 'Talk to ALPHATEC', 'mailto:thomas.krause@alpha-tec.gmbh', 'ghost' ); ?>
+				<?php alphatec_btn( 'Book a Session', '#session', 'primary' ); ?>
 			</div>
 		</div>
 	</div>
