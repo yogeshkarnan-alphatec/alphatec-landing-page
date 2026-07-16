@@ -1,25 +1,9 @@
 /* ALPHATEC TecReg — front-end interactions
-   theme toggle · scroll reveals · stat count-up · ambient knowledge-graph canvas */
+   scroll reveals · stat count-up · ambient knowledge-graph canvas · request modals */
 (function () {
   'use strict';
   var root = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---- theme toggle (persisted) ---- */
-  var tt = document.getElementById('tt');
-  try {
-    var saved = localStorage.getItem('alphatec-theme');
-    if (saved) root.setAttribute('data-theme', saved);
-  } catch (e) {}
-  if (tt) {
-    tt.addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme');
-      if (!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var next = cur === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('alphatec-theme', next); } catch (e) {}
-    });
-  }
 
   /* ---- nav scrolled state ---- */
   var nav = document.getElementById('nav');
@@ -135,7 +119,7 @@
         nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18, r: Math.random() * 1.6 + 0.6 });
       }
     }
-    function accent() { return getComputedStyle(root).getPropertyValue('--red').trim() || '#e0233a'; }
+    function accent() { return getComputedStyle(root).getPropertyValue('--red').trim() || '#7170ff'; }
     function draw() {
       ctx.clearRect(0, 0, W, H);
       var a = accent();
