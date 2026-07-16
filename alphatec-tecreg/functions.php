@@ -109,6 +109,28 @@ function alphatec_ir_notify_email() {
 }
 
 /**
+ * Standard "From" address for outbound booking notifications.
+ *
+ * Fact-sheet, demo and consulting notifications are all sent from a single
+ * no-reply mailbox — the address FluentSMTP (Microsoft 365) is authorised to
+ * send as, so Microsoft Graph accepts them. Overridable via the
+ * ALPHATEC_MAIL_FROM constant.
+ */
+function alphatec_mail_from() {
+	if ( defined( 'ALPHATEC_MAIL_FROM' ) && ALPHATEC_MAIL_FROM ) {
+		return ALPHATEC_MAIL_FROM;
+	}
+	return 'no-reply@alpha-tec.gmbh';
+}
+
+/**
+ * Headers array that applies the standard no-reply sender to a notification.
+ */
+function alphatec_mail_headers() {
+	return array( sprintf( 'From: %s <%s>', wp_specialchars_decode( get_bloginfo( 'name' ) ), alphatec_mail_from() ) );
+}
+
+/**
  * Register the private CPT that stores captured fact-sheet leads.
  */
 function alphatec_register_lead_cpt() {
@@ -158,8 +180,13 @@ function alphatec_lead_column_content( $col, $post_id ) {
 		$src = get_post_meta( $post_id, 'source', true );
 		echo $src ? esc_html( $src ) : '&mdash;';
 	} elseif ( 'kind' === $col ) {
-		$kind = get_post_meta( $post_id, 'kind', true );
-		echo esc_html( 'demo' === $kind ? __( 'Demo request', 'alphatec' ) : __( 'Fact sheet', 'alphatec' ) );
+		$kind  = get_post_meta( $post_id, 'kind', true );
+		$kinds = array(
+			'demo'       => __( 'Demo request', 'alphatec' ),
+			'consulting' => __( 'Consulting request', 'alphatec' ),
+			'factsheet'  => __( 'Fact sheet', 'alphatec' ),
+		);
+		echo esc_html( isset( $kinds[ $kind ] ) ? $kinds[ $kind ] : __( 'Fact sheet', 'alphatec' ) );
 	} elseif ( 'lead_name' === $col ) {
 		$n = get_post_meta( $post_id, 'name', true );
 		echo $n ? esc_html( $n ) : '&mdash;';
@@ -251,13 +278,12 @@ function alphatec_ir_record_lead( $email, $source ) {
 	$to      = alphatec_ir_notify_email();
 	$subject = sprintf( '[%s] Fact-sheet request: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
 	$body    = sprintf(
-		"A visitor requested the investor fact sheet. Vet the request and send the PDF to them directly.\n\nEmail: %s\nConsent: yes\nSource: %s\nTime (UTC): %s\n\nManage leads: %s",
+		"A visitor requested the investor fact sheet. Vet the request and send the PDF to them directly.\n\nEmail: %s\nSource: %s\nTime (UTC): %s",
 		$email,
 		$source,
-		gmdate( 'Y-m-d H:i:s' ),
-		admin_url( 'edit.php?post_type=alphatec_lead' )
+		gmdate( 'd-m-Y H:i:s' )
 	);
-	wp_mail( $to, $subject, $body );
+	wp_mail( $to, $subject, $body, alphatec_mail_headers() );
 }
 
 /**
@@ -303,7 +329,7 @@ add_action( 'template_redirect', 'alphatec_handle_ir_request' );
 /**
  * Recipient for demo / contact-request notifications.
  * Overridable via the Customizer or the ALPHATEC_DEMO_NOTIFY constant;
- * defaults to the WordPress admin email.
+ * defaults to demo.requests@alpha-tec.gmbh.
  */
 function alphatec_demo_notify_email() {
 	if ( defined( 'ALPHATEC_DEMO_NOTIFY' ) && ALPHATEC_DEMO_NOTIFY ) {
@@ -313,7 +339,7 @@ function alphatec_demo_notify_email() {
 	if ( '' !== $opt && is_email( $opt ) ) {
 		return $opt;
 	}
-	return get_option( 'admin_email' );
+	return 'demo.requests@alpha-tec.gmbh';
 }
 
 /**
@@ -328,7 +354,6 @@ function alphatec_record_demo_lead( $email, $name, $company, $source ) {
 	if ( is_wp_error( $post_id ) || ! $post_id ) {
 		return;
 	}
-	update_post_meta( $post_id, 'consent', 1 );
 	update_post_meta( $post_id, 'source', $source );
 	update_post_meta( $post_id, 'kind', 'demo' );
 	update_post_meta( $post_id, 'name', $name );
@@ -337,15 +362,15 @@ function alphatec_record_demo_lead( $email, $name, $company, $source ) {
 	$to      = alphatec_demo_notify_email();
 	$subject = sprintf( '[%s] Demo request: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
 	$body    = sprintf(
-		"New demo request.\n\nName: %s\nCompany: %s\nEmail: %s\nConsent: yes\nSource: %s\nTime (UTC): %s\n\nManage leads: %s",
+		"New demo request.\n\nName: %s\nCompany: %s\nEmail: %s\nSource: %s\nTime (UTC): %s",
 		$name ? $name : '—',
 		$company ? $company : '—',
 		$email,
 		$source,
-		gmdate( 'Y-m-d H:i:s' ),
-		admin_url( 'edit.php?post_type=alphatec_lead' )
+		gmdate( 'd-m-Y H:i:s' )
 	);
-	wp_mail( $to, $subject, $body );
+
+	wp_mail( $to, $subject, $body, alphatec_mail_headers() );
 }
 
 /**
@@ -383,12 +408,105 @@ function alphatec_handle_demo_request() {
 		exit;
 	}
 
-	alphatec_record_demo_lead( $email, $name, $company, wp_parse_url( $base, PHP_URL_PATH ) ?: '/' );
+	alphatec_record_demo_lead( $email, $name, $company, 'AlphaTec Landing Page' );
 
 	wp_safe_redirect( add_query_arg( 'demo_ok', '1', $base ) . '#demo' );
 	exit;
 }
 add_action( 'template_redirect', 'alphatec_handle_demo_request' );
+
+/**
+ * Recipient for consulting / AI-strategy-session notifications.
+ * Overridable via the Customizer or the ALPHATEC_CONSULTING_NOTIFY constant;
+ * defaults to consulting@alpha-tec.gmbh.
+ */
+function alphatec_consulting_notify_email() {
+	if ( defined( 'ALPHATEC_CONSULTING_NOTIFY' ) && ALPHATEC_CONSULTING_NOTIFY ) {
+		return ALPHATEC_CONSULTING_NOTIFY;
+	}
+	$opt = get_option( 'alphatec_consulting_notify_email', '' );
+	if ( '' !== $opt && is_email( $opt ) ) {
+		return $opt;
+	}
+	return 'consulting@alpha-tec.gmbh';
+}
+
+/**
+ * Store a consulting/session request as a lead and notify the team.
+ */
+function alphatec_record_consulting_lead( $email, $name, $company, $message, $source ) {
+	$post_id = wp_insert_post( array(
+		'post_type'    => 'alphatec_lead',
+		'post_title'   => $email,
+		'post_content' => $message,
+		'post_status'  => 'private',
+	), true );
+	if ( is_wp_error( $post_id ) || ! $post_id ) {
+		return;
+	}
+	update_post_meta( $post_id, 'source', $source );
+	update_post_meta( $post_id, 'kind', 'consulting' );
+	update_post_meta( $post_id, 'name', $name );
+	update_post_meta( $post_id, 'company', $company );
+	update_post_meta( $post_id, 'message', $message );
+
+	$to      = alphatec_consulting_notify_email();
+	$subject = sprintf( '[%s] Working session request: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
+	$body    = sprintf(
+		"New working session request.\n\nName: %s\nCompany: %s\nEmail: %s\n\nWhat they want to build:\n%s\n\nSource: %s\nTime (UTC): %s",
+		$name ? $name : '—',
+		$company ? $company : '—',
+		$email,
+		$message ? $message : '—',
+		$source,
+		gmdate( 'd-m-Y H:i:s' )
+	);
+	wp_mail( $to, $subject, $body, alphatec_mail_headers() );
+}
+
+/**
+ * Endpoint: POST the consulting/session form. Mirrors the demo handler —
+ * validates, records the lead, notifies the team, then redirects back to
+ * #session with a success or error flag.
+ */
+function alphatec_handle_consulting_request() {
+	if ( ! isset( $_POST['session_nonce'] ) || ! isset( $_POST['session_email'] ) ) {
+		return;
+	}
+	$base = wp_get_referer() ?: home_url( '/' );
+	$base = remove_query_arg( array( 'session_ok', 'session_error' ), $base );
+
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['session_nonce'] ) ), 'alphatec_session' ) ) {
+		wp_safe_redirect( add_query_arg( 'session_error', 'nonce', $base ) . '#session' );
+		exit;
+	}
+
+	// Honeypot: bots fill the hidden "website" field.
+	if ( ! empty( $_POST['session_website'] ) ) {
+		wp_safe_redirect( $base . '#session' );
+		exit;
+	}
+
+	$email   = sanitize_email( wp_unslash( $_POST['session_email'] ) );
+	$name    = isset( $_POST['session_name'] ) ? sanitize_text_field( wp_unslash( $_POST['session_name'] ) ) : '';
+	$company = isset( $_POST['session_company'] ) ? sanitize_text_field( wp_unslash( $_POST['session_company'] ) ) : '';
+	$message = isset( $_POST['session_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['session_message'] ) ) : '';
+
+	if ( ! is_email( $email ) ) {
+		wp_safe_redirect( add_query_arg( 'session_error', 'email', $base ) . '#session' );
+		exit;
+	}
+	if ( empty( $_POST['session_consent'] ) ) {
+		wp_safe_redirect( add_query_arg( 'session_error', 'consent', $base ) . '#session' );
+		exit;
+	}
+
+	alphatec_record_consulting_lead( $email, $name, $company, $message, 'AlphaTec Landing Page' );
+
+	wp_safe_redirect( add_query_arg( 'session_ok', '1', $base ) . '#session' );
+	exit;
+}
+add_action( 'template_redirect', 'alphatec_handle_consulting_request' );
 
 /**
  * Register Customizer settings for IR / demo notification emails.
@@ -418,7 +536,19 @@ function alphatec_customize_register( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'alphatec_demo_notify_email', array(
 		'label'       => __( 'Demo request notification email', 'alphatec' ),
-		'description' => __( 'Where "Request a Demo" submissions are sent. Defaults to the site admin email.', 'alphatec' ),
+		'description' => __( 'Where "Request a Demo" submissions are sent. Defaults to demo.requests@alpha-tec.gmbh.', 'alphatec' ),
+		'section'     => 'alphatec_ir',
+		'type'        => 'email',
+	) );
+
+	$wp_customize->add_setting( 'alphatec_consulting_notify_email', array(
+		'type'              => 'option',
+		'sanitize_callback' => 'sanitize_email',
+		'capability'        => 'manage_options',
+	) );
+	$wp_customize->add_control( 'alphatec_consulting_notify_email', array(
+		'label'       => __( 'Consulting session notification email', 'alphatec' ),
+		'description' => __( 'Where "Book a Session" (AI strategy) submissions are sent. Defaults to consulting@alpha-tec.gmbh.', 'alphatec' ),
 		'section'     => 'alphatec_ir',
 		'type'        => 'email',
 	) );

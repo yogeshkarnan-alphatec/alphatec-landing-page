@@ -42,19 +42,21 @@
     }
   }
 
-  /* ---- request-a-demo modal ---- */
+  /* ---- request modals (demo, session) ---- */
   root.classList.add('has-js');
-  var modal = document.getElementById('demo');
-  if (modal) {
+  function initModal(id) {
+    var modal = document.getElementById(id);
+    if (!modal) return;
+    var hash = '#' + id;
     var lastFocus = null;
-    var isTarget = function () { return location.hash === '#demo'; };
+    var isTarget = function () { return location.hash === hash; };
     var openModal = function () {
       if (modal.classList.contains('is-open')) return;
       lastFocus = document.activeElement;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('modal-open');
-      var f = modal.querySelector('.demo-form input:not([tabindex="-1"])') || modal.querySelector('.modal__close');
+      var f = modal.querySelector('form input:not([tabindex="-1"])') || modal.querySelector('.modal__close');
       if (f) setTimeout(function () { try { f.focus(); } catch (e) {} }, 50);
     };
     var closeModal = function () {
@@ -81,8 +83,10 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
-    if (isTarget()) { openModal(); }   // opened via #demo on load (e.g. after form submit)
+    if (isTarget()) { openModal(); }   // opened via hash on load (e.g. after form submit)
   }
+  initModal('demo');
+  initModal('session');
 
   /* ---- count-up stats ---- */
   function countUp(el) {

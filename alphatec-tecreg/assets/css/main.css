@@ -371,9 +371,10 @@ body.modal-open { overflow: hidden; }
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field > span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .field > span em { color: var(--red); font-style: normal; }
-.field input { padding: 12px 14px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font-size: 0.95rem; font-family: var(--sans); transition: border-color .2s, box-shadow .2s; }
-.field input::placeholder { color: var(--ink-3); }
-.field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
+.field input, .field textarea { padding: 12px 14px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font-size: 0.95rem; font-family: var(--sans); transition: border-color .2s, box-shadow .2s; }
+.field textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
 .demo-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .demo-consent { display: flex; align-items: flex-start; gap: 9px; font-size: 0.85rem; line-height: 1.45; color: var(--ink-2); }
 .demo-consent input[type="checkbox"] { margin-top: 2px; accent-color: var(--red); flex: none; }

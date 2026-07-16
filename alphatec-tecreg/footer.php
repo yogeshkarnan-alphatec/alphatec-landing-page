@@ -81,6 +81,78 @@ $demo_dz      = get_permalink( get_page_by_path( 'datenschutz' ) );
 	</div>
 </div>
 
+<?php
+$session_ok      = isset( $_GET['session_ok'] );
+$session_err     = isset( $_GET['session_error'] ) ? sanitize_key( wp_unslash( $_GET['session_error'] ) ) : '';
+$session_err_msg = isset( $demo_errs[ $session_err ] ) ? $demo_errs[ $session_err ] : '';
+?>
+<div id="session" class="modal demo-modal" role="dialog" aria-modal="true" aria-labelledby="session-title" aria-hidden="true">
+	<a href="#" class="modal__backdrop" tabindex="-1" aria-hidden="true"></a>
+	<div class="modal__dialog" role="document">
+		<a href="#" class="modal__close" aria-label="Close">&times;</a>
+		<div class="demo-grid">
+			<div class="demo-intro">
+				<p class="eyebrow">Book a Working Session</p>
+				<h2 id="session-title">Tell us what you want to build.</h2>
+				<p>Share your problem statement and our team will set up a working session to scope it.</p>
+				<ul class="demo-points">
+					<li>Focused problem-solving conversation</li>
+					<li>A practical path from problem to working solution</li>
+					<li>No obligation</li>
+				</ul>
+			</div>
+
+			<div class="demo-formwrap">
+				<?php if ( $session_ok ) : ?>
+					<div class="demo-success" role="status">
+						<div class="demo-success__mark" aria-hidden="true">&#10003;</div>
+						<h3>Thank you &mdash; request received.</h3>
+						<p>Our team will be in touch shortly at the email you provided.</p>
+					</div>
+				<?php else : ?>
+					<form class="demo-form" method="post" action="#session">
+						<?php wp_nonce_field( 'alphatec_session', 'session_nonce' ); ?>
+						<div class="demo-row">
+							<label class="field">
+								<span>Name</span>
+								<input type="text" name="session_name" autocomplete="name" placeholder="Jane Doe">
+							</label>
+							<label class="field">
+								<span>Company</span>
+								<input type="text" name="session_company" autocomplete="organization" placeholder="Acme GmbH">
+							</label>
+						</div>
+						<label class="field">
+							<span>Work email <em>*</em></span>
+							<input type="email" name="session_email" required autocomplete="email" placeholder="jane@company.com" value="<?php echo isset( $_POST['session_email'] ) ? esc_attr( sanitize_email( wp_unslash( $_POST['session_email'] ) ) ) : ''; ?>">
+						</label>
+						<label class="field">
+							<span>What would you like us to build?</span>
+							<textarea name="session_message" rows="4" placeholder="Briefly describe your problem statement &mdash; the challenge, the data or process involved, and what a good outcome looks like."><?php echo isset( $_POST['session_message'] ) ? esc_textarea( sanitize_textarea_field( wp_unslash( $_POST['session_message'] ) ) ) : ''; ?></textarea>
+						</label>
+
+						<!-- Honeypot: hidden from humans. -->
+						<div class="demo-hp" aria-hidden="true">
+							<label>Website <input type="text" name="session_website" tabindex="-1" autocomplete="off"></label>
+						</div>
+
+						<label class="demo-consent">
+							<input type="checkbox" name="session_consent" value="1" required>
+							<span>I agree to be contacted about my request and accept the <a href="<?php echo esc_url( $demo_dz ); ?>" target="_blank" rel="noopener">privacy policy</a>.</span>
+						</label>
+
+						<?php if ( $session_err_msg ) : ?>
+							<p class="demo-error"><?php echo esc_html( $session_err_msg ); ?></p>
+						<?php endif; ?>
+
+						<button class="btn primary block" type="submit">Send request <span class="arr" aria-hidden="true">&rarr;</span></button>
+					</form>
+				<?php endif; ?>
+			</div>
+		</div>
+	</div>
+</div>
+
 <footer class="site-footer">
 	<div class="wrap">
 		<div class="foot-grid">
