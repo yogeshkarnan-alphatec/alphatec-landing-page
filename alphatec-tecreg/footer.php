@@ -253,7 +253,6 @@ $sales_err_msg = isset( $demo_errs[ $sales_err ] ) ? $demo_errs[ $sales_err ] : 
 				<a href="<?php echo esc_url( home_url( '/ai-services/' ) ); ?>">AI Services</a>
 				<a href="<?php echo esc_url( home_url( '/investor-relations/' ) ); ?>">Investor Relations</a>
 				<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Pricing</a>
-				<a href="mailto:investor.relations@alpha-tec.gmbh">Investor Contact</a>
 			</div>
 
 			<div class="foot-col">
