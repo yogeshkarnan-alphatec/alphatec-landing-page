@@ -148,31 +148,15 @@ get_header();
 					</g>
 					<path class="flow-line animated" d="M50 160 L83 150 L133 128 L183 138 L233 105 L283 78 L333 118" style="stroke:var(--cyan)"/>
 					<line x1="40" y1="88" x2="380" y2="88" stroke="var(--red)" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
-					<text x="374" y="82" text-anchor="end" class="node-label dim" style="fill:var(--red)">risk threshold</text>
+					<text x="44" y="82" text-anchor="start" class="node-label dim" style="fill:var(--red)">risk threshold</text>
 				</svg>
 			</div>
 		</div>
 	</div>
 </section>
 
-<!-- COMPLIANCE VISIBLE -->
-<section class="band" style="padding:80px 0">
-	<div class="wrap">
-		<div class="sec-head reveal center"><p class="eyebrow center">Compliance Visible</p><h2>Your whole portfolio, in one live view.</h2></div>
-		<div class="dash reveal">
-			<div class="dash-bar"><span>Portfolio Overview</span><span class="live">Live</span></div>
-			<div class="stats">
-				<div class="stat"><div class="v accent" data-count="97.8" data-suffix="%">0</div><div class="l">Portfolio Compliance</div></div>
-				<div class="stat"><div class="v" data-count="24">0</div><div class="l">Certificates Expiring</div></div>
-				<div class="stat"><div class="v" data-count="4">0</div><div class="l">Regulatory Changes</div></div>
-				<div class="stat"><div class="v" data-count="1283">0</div><div class="l">Products Managed</div></div>
-			</div>
-		</div>
-	</div>
-</section>
-
 <!-- CTA -->
-<section class="pricing-cta">
+<section class="pricing-cta" style="padding-top:0">
 	<div class="wrap">
 		<div class="box reveal">
 			<p class="eyebrow center">Get started</p>
