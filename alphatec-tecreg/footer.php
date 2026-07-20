@@ -153,6 +153,74 @@ $session_err_msg = isset( $demo_errs[ $session_err ] ) ? $demo_errs[ $session_er
 	</div>
 </div>
 
+<?php
+$sales_ok      = isset( $_GET['sales_ok'] );
+$sales_err     = isset( $_GET['sales_error'] ) ? sanitize_key( wp_unslash( $_GET['sales_error'] ) ) : '';
+$sales_err_msg = isset( $demo_errs[ $sales_err ] ) ? $demo_errs[ $sales_err ] : '';
+?>
+<div id="sales" class="modal demo-modal" role="dialog" aria-modal="true" aria-labelledby="sales-title" aria-hidden="true">
+	<a href="#" class="modal__backdrop" tabindex="-1" aria-hidden="true"></a>
+	<div class="modal__dialog" role="document">
+		<a href="#" class="modal__close" aria-label="Close">&times;</a>
+		<div class="demo-grid">
+			<div class="demo-intro">
+				<p class="eyebrow">Talk to Sales</p>
+				<h2 id="sales-title">Let&rsquo;s find the right plan for you.</h2>
+				<p>Leave your details and our team will walk you through platform access and enterprise options.</p>
+				<ul class="demo-points">
+					<li>Tailored to your organization&rsquo;s needs</li>
+					<li>Pricing, packaging &amp; guidance</li>
+					<li>No obligation</li>
+				</ul>
+			</div>
+
+			<div class="demo-formwrap">
+				<?php if ( $sales_ok ) : ?>
+					<div class="demo-success" role="status">
+						<div class="demo-success__mark" aria-hidden="true">&#10003;</div>
+						<h3>Thank you &mdash; request received.</h3>
+						<p>Our sales team will be in touch shortly at the email you provided.</p>
+					</div>
+				<?php else : ?>
+					<form class="demo-form" method="post" action="#sales">
+						<?php wp_nonce_field( 'alphatec_sales', 'sales_nonce' ); ?>
+						<div class="demo-row">
+							<label class="field">
+								<span>Name</span>
+								<input type="text" name="sales_name" autocomplete="name" placeholder="Jane Doe">
+							</label>
+							<label class="field">
+								<span>Company</span>
+								<input type="text" name="sales_company" autocomplete="organization" placeholder="Acme GmbH">
+							</label>
+						</div>
+						<label class="field">
+							<span>Work email <em>*</em></span>
+							<input type="email" name="sales_email" required autocomplete="email" placeholder="jane@company.com" value="<?php echo isset( $_POST['sales_email'] ) ? esc_attr( sanitize_email( wp_unslash( $_POST['sales_email'] ) ) ) : ''; ?>">
+						</label>
+
+						<!-- Honeypot: hidden from humans. -->
+						<div class="demo-hp" aria-hidden="true">
+							<label>Website <input type="text" name="sales_website" tabindex="-1" autocomplete="off"></label>
+						</div>
+
+						<label class="demo-consent">
+							<input type="checkbox" name="sales_consent" value="1" required>
+							<span>I agree to be contacted about my request and accept the <a href="<?php echo esc_url( $demo_dz ); ?>" target="_blank" rel="noopener">privacy policy</a>.</span>
+						</label>
+
+						<?php if ( $sales_err_msg ) : ?>
+							<p class="demo-error"><?php echo esc_html( $sales_err_msg ); ?></p>
+						<?php endif; ?>
+
+						<button class="btn primary block" type="submit">Send request <span class="arr" aria-hidden="true">&rarr;</span></button>
+					</form>
+				<?php endif; ?>
+			</div>
+		</div>
+	</div>
+</div>
+
 <footer class="site-footer">
 	<div class="wrap">
 		<div class="foot-grid">

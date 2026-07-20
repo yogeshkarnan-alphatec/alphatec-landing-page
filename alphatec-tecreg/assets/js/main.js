@@ -26,7 +26,7 @@
     }
   }
 
-  /* ---- request modals (demo, session) ---- */
+  /* ---- request modals (demo, session, sales) ---- */
   root.classList.add('has-js');
   function initModal(id) {
     var modal = document.getElementById(id);
@@ -71,6 +71,7 @@
   }
   initModal('demo');
   initModal('session');
+  initModal('sales');
 
   /* ---- count-up stats ---- */
   function countUp(el) {

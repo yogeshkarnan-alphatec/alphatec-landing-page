@@ -16,6 +16,7 @@ get_header();
 	</div>
 </header>
 
+<?php /* Pricing tiers hidden until final pricing is provided. ?>
 <section style="padding-top:40px">
 	<div class="wrap">
 		<!--
@@ -64,13 +65,14 @@ get_header();
 		</div>
 	</div>
 </section>
+<?php */ ?>
 
 <section class="pricing-cta band">
 	<div class="wrap">
 		<div class="box reveal" style="background:var(--bg-2)">
-			<h2 style="margin:0 auto 16px; max-width:20ch">Not sure which plan fits? Let's talk.</h2>
-			<p style="max-width:52ch; margin:0 auto 28px">Our team will walk you through platform access, deployment and enterprise options.</p>
-			<?php alphatec_btn( 'Talk to Sales', '#demo', 'primary' ); ?>
+			<h2 style="margin:0 auto 16px; max-width:20ch">Contact sales</h2>
+			<p style="max-width:52ch; margin:0 auto 28px">Our team will walk you through platform access and enterprise options.</p>
+			<?php alphatec_btn( 'Talk to Sales', '#sales', 'primary' ); ?>
 		</div>
 	</div>
 </section>

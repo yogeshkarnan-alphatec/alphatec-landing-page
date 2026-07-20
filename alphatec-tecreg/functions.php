@@ -203,6 +203,7 @@ function alphatec_lead_column_content( $col, $post_id ) {
 		$kinds = array(
 			'demo'       => __( 'Demo request', 'alphatec' ),
 			'consulting' => __( 'Consulting request', 'alphatec' ),
+			'sales'      => __( 'Sales enquiry', 'alphatec' ),
 			'factsheet'  => __( 'Fact sheet', 'alphatec' ),
 		);
 		echo esc_html( isset( $kinds[ $kind ] ) ? $kinds[ $kind ] : __( 'Fact sheet', 'alphatec' ) );
@@ -528,6 +529,96 @@ function alphatec_handle_consulting_request() {
 add_action( 'template_redirect', 'alphatec_handle_consulting_request' );
 
 /**
+ * Recipient for "Talk to Sales" (pricing) notifications.
+ * Overridable via the Customizer or the ALPHATEC_SALES_NOTIFY constant;
+ * defaults to sales@alpha-tec.gmbh.
+ */
+function alphatec_sales_notify_email() {
+	if ( defined( 'ALPHATEC_SALES_NOTIFY' ) && ALPHATEC_SALES_NOTIFY ) {
+		return ALPHATEC_SALES_NOTIFY;
+	}
+	$opt = get_option( 'alphatec_sales_notify_email', '' );
+	if ( '' !== $opt && is_email( $opt ) ) {
+		return $opt;
+	}
+	return 'sales@alpha-tec.gmbh';
+}
+
+/**
+ * Store a sales request as a lead and notify the sales team.
+ */
+function alphatec_record_sales_lead( $email, $name, $company, $source ) {
+	$post_id = wp_insert_post( array(
+		'post_type'   => 'alphatec_lead',
+		'post_title'  => $email,
+		'post_status' => 'private',
+	), true );
+	if ( is_wp_error( $post_id ) || ! $post_id ) {
+		return;
+	}
+	update_post_meta( $post_id, 'source', $source );
+	update_post_meta( $post_id, 'kind', 'sales' );
+	update_post_meta( $post_id, 'name', $name );
+	update_post_meta( $post_id, 'company', $company );
+
+	$to      = alphatec_sales_notify_email();
+	$subject = sprintf( '[%s] Sales enquiry: %s', wp_specialchars_decode( get_bloginfo( 'name' ) ), $email );
+	$body    = sprintf(
+		"New sales enquiry.\n\nName: %s\nCompany: %s\nEmail: %s\nSource: %s\nTime (UTC): %s",
+		$name ? $name : '—',
+		$company ? $company : '—',
+		$email,
+		$source,
+		gmdate( 'd-m-Y H:i:s' )
+	);
+
+	wp_mail( $to, $subject, $body, alphatec_mail_headers() );
+}
+
+/**
+ * Endpoint: POST the sales form. Mirrors the demo handler — validates,
+ * records the lead, notifies the sales team, then redirects back to #sales
+ * with a success or error flag.
+ */
+function alphatec_handle_sales_request() {
+	if ( ! isset( $_POST['sales_nonce'] ) || ! isset( $_POST['sales_email'] ) ) {
+		return;
+	}
+	$base = wp_get_referer() ?: home_url( '/' );
+	$base = remove_query_arg( array( 'sales_ok', 'sales_error' ), $base );
+
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sales_nonce'] ) ), 'alphatec_sales' ) ) {
+		wp_safe_redirect( add_query_arg( 'sales_error', 'nonce', $base ) . '#sales' );
+		exit;
+	}
+
+	// Honeypot: bots fill the hidden "website" field.
+	if ( ! empty( $_POST['sales_website'] ) ) {
+		wp_safe_redirect( $base . '#sales' );
+		exit;
+	}
+
+	$email   = sanitize_email( wp_unslash( $_POST['sales_email'] ) );
+	$name    = isset( $_POST['sales_name'] ) ? sanitize_text_field( wp_unslash( $_POST['sales_name'] ) ) : '';
+	$company = isset( $_POST['sales_company'] ) ? sanitize_text_field( wp_unslash( $_POST['sales_company'] ) ) : '';
+
+	if ( ! is_email( $email ) ) {
+		wp_safe_redirect( add_query_arg( 'sales_error', 'email', $base ) . '#sales' );
+		exit;
+	}
+	if ( empty( $_POST['sales_consent'] ) ) {
+		wp_safe_redirect( add_query_arg( 'sales_error', 'consent', $base ) . '#sales' );
+		exit;
+	}
+
+	alphatec_record_sales_lead( $email, $name, $company, 'AlphaTec Landing Page' );
+
+	wp_safe_redirect( add_query_arg( 'sales_ok', '1', $base ) . '#sales' );
+	exit;
+}
+add_action( 'template_redirect', 'alphatec_handle_sales_request' );
+
+/**
  * Register Customizer settings for IR / demo notification emails.
  */
 function alphatec_customize_register( $wp_customize ) {
@@ -568,6 +659,18 @@ function alphatec_customize_register( $wp_customize ) {
 	$wp_customize->add_control( 'alphatec_consulting_notify_email', array(
 		'label'       => __( 'Consulting session notification email', 'alphatec' ),
 		'description' => __( 'Where "Book a Session" (AI strategy) submissions are sent. Defaults to consulting@alpha-tec.gmbh.', 'alphatec' ),
+		'section'     => 'alphatec_ir',
+		'type'        => 'email',
+	) );
+
+	$wp_customize->add_setting( 'alphatec_sales_notify_email', array(
+		'type'              => 'option',
+		'sanitize_callback' => 'sanitize_email',
+		'capability'        => 'manage_options',
+	) );
+	$wp_customize->add_control( 'alphatec_sales_notify_email', array(
+		'label'       => __( 'Sales enquiry notification email', 'alphatec' ),
+		'description' => __( 'Where pricing "Talk to Sales" submissions are sent. Defaults to sales@alpha-tec.gmbh.', 'alphatec' ),
 		'section'     => 'alphatec_ir',
 		'type'        => 'email',
 	) );
