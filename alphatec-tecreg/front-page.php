@@ -92,13 +92,6 @@ get_header();
 				<p class="eyebrow">Powered by Compliance AI</p>
 				<h2 style="margin-bottom:16px">ACH transforms regulatory data into actionable intelligence.</h2>
 				<p class="lead" style="margin-bottom:34px">A network of specialized AI agents works across your compliance surface, continuously monitoring, structuring and predicting.</p>
-				<div class="agent-list">
-					<div class="agent-row"><span class="k">01</span><div><h3 class="name">AI Regulatory Agent</h3><p>Continuously monitors standards, regulations and approval requirements.</p></div></div>
-					<div class="agent-row"><span class="k">02</span><div><h3 class="name">AI Certification Agent</h3><p>Identifies certification pathways and required conformity assessments.</p></div></div>
-					<div class="agent-row"><span class="k">03</span><div><h3 class="name">AI Documentation Agent</h3><p>Organizes, validates and structures technical documentation.</p></div></div>
-					<div class="agent-row"><span class="k">04</span><div><h3 class="name">AI Audit Agent</h3><p>Prepares evidence and documentation for audits and inspections.</p></div></div>
-					<div class="agent-row"><span class="k">05</span><div><h3 class="name">AI Risk Agent</h3><p>Predicts upcoming compliance gaps, expirations and approval risks.</p></div></div>
-				</div>
 			</div>
 			<div class="diagram reveal" aria-hidden="true">
 				<svg viewBox="0 0 400 400" role="img" aria-label="AI agents orbiting the ACH core">
@@ -126,8 +119,7 @@ get_header();
 					</g>
 					<circle cx="200" cy="200" r="46" fill="url(#core)"/>
 					<circle cx="200" cy="200" r="46" fill="none" stroke="var(--red-soft)" stroke-width="1" opacity="0.5" class="node-pulse"/>
-					<text x="200" y="196" text-anchor="middle" fill="#fff" font-family="var(--mono)" font-size="15" font-weight="700">ACH</text>
-					<text x="200" y="212" text-anchor="middle" fill="rgba(255,255,255,.8)" font-family="var(--mono)" font-size="9" letter-spacing="1">AI CORE</text>
+					<text x="200" y="206" text-anchor="middle" fill="#fff" font-family="var(--mono)" font-size="15" font-weight="700">ACH</text>
 				</svg>
 			</div>
 		</div>
@@ -197,7 +189,7 @@ get_header();
 		<div class="split">
 			<div class="reveal">
 				<p class="eyebrow">Enterprise Integration</p>
-				<h2 style="margin-bottom:18px">SAP &rarr; AI &rarr; Compliance.</h2>
+				<h2 style="margin-bottom:18px">Systems &rarr; AI &rarr; Compliance.</h2>
 				<p class="lead">ACH sits between your systems of record and your regulatory obligations. Engineering, ERP and document data flow into an AI intelligence layer that returns insights, automation and decisions.</p>
 				<div class="buildlist" style="margin-top:32px">
 					<div class="item"><span>Continuous data accumulation from regulatory artefacts</span></div>
@@ -206,9 +198,9 @@ get_header();
 				</div>
 			</div>
 			<div class="diagram reveal" aria-hidden="true">
-				<svg viewBox="0 0 400 300" role="img" aria-label="SAP, PLM and DMS flow through an AI intelligence layer into insights, automation and decisions">
+				<svg viewBox="0 0 400 300" role="img" aria-label="ERP, PLM and DMS flow through an AI intelligence layer into insights, automation and decisions">
 					<!-- sources -->
-					<rect x="20" y="20" width="100" height="40" rx="8" class="node-box"/><text x="70" y="45" text-anchor="middle" class="node-label">SAP</text>
+					<rect x="20" y="20" width="100" height="40" rx="8" class="node-box"/><text x="70" y="45" text-anchor="middle" class="node-label">ERP</text>
 					<rect x="150" y="20" width="100" height="40" rx="8" class="node-box"/><text x="200" y="45" text-anchor="middle" class="node-label">PLM</text>
 					<rect x="280" y="20" width="100" height="40" rx="8" class="node-box"/><text x="330" y="45" text-anchor="middle" class="node-label">DMS</text>
 					<!-- sources -> layer -->
@@ -252,26 +244,6 @@ get_header();
 		<div class="hero-cta reveal" style="margin-top:32px; justify-content:center">
 			<?php alphatec_btn( 'Explore AI Services', home_url( '/ai-services/' ), 'primary' ); ?>
 			<?php alphatec_btn( 'Book an AI Strategy Session', home_url( '/ai-services/#strategy' ), 'ghost' ); ?>
-		</div>
-	</div>
-</section>
-
-<!-- ================= INVESTOR TEASER ================= -->
-<section id="investor" class="band">
-	<div class="wrap">
-		<div class="inv reveal">
-			<div class="left">
-				<p class="eyebrow">Investor Relations</p>
-				<h2 style="font-size:1.9rem; margin-bottom:16px">Platform. Intelligence. Growth.</h2>
-				<p>ALPHA Compliance Hub generates scalable recurring revenues through compliance automation. ALPHATEC AI Services expands customer value through high-impact AI solutions: together, an ecosystem where compliance data becomes a strategic asset.</p>
-				<div class="hero-cta" style="margin-top:28px"><?php alphatec_btn( 'Investor Relations', home_url( '/investor-relations/' ), 'primary' ); ?></div>
-			</div>
-			<div class="right">
-				<div class="lock">Confidential</div>
-				<h3 style="margin-bottom:10px">Investor Fact Sheet</h3>
-				<p style="font-size:0.94rem; margin-bottom:22px">For investor discussion. Request password-protected access on the Investor Relations page.</p>
-				<p style="font-size:0.86rem">Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
-			</div>
 		</div>
 	</div>
 </section>

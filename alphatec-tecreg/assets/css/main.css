@@ -198,13 +198,6 @@ section { position: relative; padding: 108px 0; }
 /* ---------- AGENTS ---------- */
 .agents-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
 @media (max-width: 900px) { .agents-layout { grid-template-columns: 1fr; } }
-.agent-list { display: flex; flex-direction: column; gap: 2px; }
-.agent-row { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: baseline; padding: 20px 4px; border-top: 1px solid var(--line); }
-.agent-row:last-child { border-bottom: 1px solid var(--line); }
-.agent-row .k { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: .1em; padding-top: 4px; }
-.agent-row h3 { font-size: 1.08rem; margin-bottom: 4px; }
-.agent-row p { font-size: 0.94rem; }
-.agent-row:hover .name { color: var(--red); }
 .name { transition: color .2s; }
 
 /* ---------- LIFECYCLE FLOW ---------- */
