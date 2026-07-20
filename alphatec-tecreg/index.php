@@ -10,7 +10,7 @@ get_header();
 	<div class="wrap narrow">
 		<?php if ( have_posts() ) : ?>
 			<?php while ( have_posts() ) : the_post(); ?>
-				<article <?php post_class( 'prose reveal' ); ?>>
+				<article <?php post_class( 'prose' ); ?>>
 					<p class="eyebrow"><?php echo esc_html( get_the_date() ); ?></p>
 					<h1><?php the_title(); ?></h1>
 					<div class="prose" style="margin-top:24px"><?php the_content(); ?></div>

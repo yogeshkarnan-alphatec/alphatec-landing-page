@@ -15,7 +15,7 @@ get_header();
 </header>
 <section style="padding-top:32px">
 	<div class="wrap narrow">
-		<article <?php post_class( 'prose reveal' ); ?>>
+		<article <?php post_class( 'prose' ); ?>>
 			<?php the_content(); ?>
 		</article>
 	</div>

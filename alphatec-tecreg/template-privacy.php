@@ -19,7 +19,7 @@ get_header();
 
 <section style="padding-top:32px">
 	<div class="wrap narrow">
-		<article class="prose reveal">
+		<article class="prose">
 
 			<div class="toc">
 				<h4>Inhalt</h4>

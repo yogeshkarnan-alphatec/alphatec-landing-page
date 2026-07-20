@@ -18,7 +18,7 @@ get_header();
 
 <section style="padding-top:32px">
 	<div class="wrap narrow">
-		<article class="prose reveal" id="legal">
+		<article class="prose" id="legal">
 
 			<h2 class="mt-0">Angaben zum Unternehmen</h2>
 			<address class="addr">
