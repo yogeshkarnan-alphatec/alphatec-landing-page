@@ -48,6 +48,7 @@ get_header();
 				<div class="links">
 					<a href="<?php echo esc_url( home_url( '/ai-services/' ) ); ?>">Build Compliance Intelligence <span aria-hidden="true">&rarr;</span></a>
 					<a href="<?php echo esc_url( home_url( '/ai-services/#strategy' ) ); ?>">Book an AI Strategy Session <span aria-hidden="true">&rarr;</span></a>
+					<a href="<?php echo esc_url( home_url( '/ai-services/' ) ); ?>">Explore What's Possible <span aria-hidden="true">&rarr;</span></a>
 				</div>
 			</div>
 		</div>
