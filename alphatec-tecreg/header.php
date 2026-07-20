@@ -45,7 +45,6 @@
 				alphatec_default_menu();
 			}
 			?>
-			<?php alphatec_btn( 'Request Demo', '#demo', 'primary' ); ?>
 		</div>
 	</div>
 </nav>
