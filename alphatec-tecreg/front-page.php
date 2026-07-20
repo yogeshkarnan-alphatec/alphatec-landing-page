@@ -20,11 +20,11 @@ get_header();
 			alphatec_btn( 'Explore Platform', home_url( '/alpha-compliance-hub/' ), 'ghost' );
 			?>
 		</div>
-		<div class="hero-meta">
+		<!-- <div class="hero-meta">
 			<span>Regulatorily embedded data layer</span>
 			<span>Mission-critical operating system</span>
 			<span>Asset-light, AI-native</span>
-		</div>
+		</div> -->
 	</div>
 </header>
 
