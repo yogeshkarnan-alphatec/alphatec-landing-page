@@ -21,7 +21,6 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 <!-- HERO -->
 <header class="page-hero">
 	<div class="wrap">
-		<p class="eyebrow">Investor Relations</p>
 		<h1>Platform. Intelligence. Growth.</h1>
 		<p class="lead">ALPHA Compliance Hub generates scalable recurring revenues through compliance automation. ALPHATEC AI Services expands customer value through high-impact AI solutions, digital transformation and enterprise intelligence. Together, they create a unique ecosystem where compliance data becomes a strategic asset.</p>
 	</div>
@@ -53,7 +52,7 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 			<div class="reveal">
 				<div class="inv" style="grid-template-columns:1fr">
 					<div class="right" style="padding:36px; border-left:0">
-						<div class="lock">&#128274; Confidential &middot; Email required</div>
+						<div class="lock">Confidential &middot; Email required</div>
 						<h3 style="margin-bottom:10px; font-size:1.4rem">Investor Fact Sheet</h3>
 						<p style="font-size:0.94rem; margin-bottom:8px">Confidential &mdash; for investor discussion (current: Q2 2026). Request the fact sheet and our IR team will send it to you.</p>
 
@@ -91,57 +90,6 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 						<p style="font-size:0.86rem; margin-top:22px">Request access from our Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
 					</div>
 				</div>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- TRAJECTORY -->
-<section class="band">
-	<div class="wrap">
-		<div class="sec-head reveal">
-			<p class="eyebrow">Financial Performance &amp; Scaling Trajectory</p>
-			<h2>Post-turnaround acceleration and operating leverage.</h2>
-			<p>Illustrative figures from the current investor fact sheet. AI-based process automation reduces marginal delivery costs; TecReg module reuse and low capital intensity drive margin expansion.</p>
-		</div>
-		<div class="table-scroll reveal">
-			<table class="metric-table">
-				<thead>
-					<tr><th>FY</th><th>Revenue (&euro;)</th><th>EBITDA (&euro;)</th><th>EBITDA Margin</th></tr>
-				</thead>
-				<tbody>
-					<tr><td>2025</td><td>15,300</td><td>6,120</td><td>40%</td></tr>
-					<tr><td>2026</td><td>350,000</td><td>35,000</td><td>10%</td></tr>
-					<tr><td>2027</td><td>5,500,000</td><td>1,100,000</td><td>20%</td></tr>
-					<tr><td>2028</td><td>10,500,000</td><td>2,625,000</td><td>25%</td></tr>
-					<tr><td>2029</td><td>19,800,000</td><td>5,940,000</td><td>30%</td></tr>
-				</tbody>
-			</table>
-		</div>
-		<div class="review-note reveal" style="max-width:74ch; margin-top:20px">
-			<b>Please review before publishing:</b> these are confidential, forward-looking projections from the fact sheet. Confirm whether they should appear publicly on the website or remain inside the gated PDF only.
-		</div>
-	</div>
-</section>
-
-<!-- VISION -->
-<section>
-	<div class="wrap">
-		<div class="sec-head reveal">
-			<p class="eyebrow">The Opportunity</p>
-			<!-- <h2>Building the Operating System for Regulated Industries.</h2> -->
-			<p>We believe the future of compliance is automated, predictive and data-driven. ALPHA Compliance Hub creates the digital foundation; ALPHATEC AI Services unlocks intelligence from data. Together, they form a scalable platform for manufacturers, infrastructure operators and regulated organizations worldwide.</p>
-		</div>
-		<div class="inv reveal">
-			<div class="left">
-				<h3 style="font-size:1.5rem; margin-bottom:12px">Interested in becoming part of the next generation of RegTech and Industrial AI?</h3>
-				<p>Explore strategic partnerships, investment opportunities and the future of AI-powered compliance intelligence.</p>
-			</div>
-			<div class="right">
-				<h3 style="margin-bottom:10px">Contact Investor Relations</h3>
-				<p style="font-size:0.94rem; margin-bottom:18px">Get in touch to discuss the platform, trajectory and strategic options.</p>
-				<a class="btn primary block" href="mailto:investor.relations@alpha-tec.gmbh">Get in Touch <span class="arr" aria-hidden="true">&rarr;</span></a>
-				<p style="font-size:0.86rem; margin-top:16px"><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
 			</div>
 		</div>
 	</div>

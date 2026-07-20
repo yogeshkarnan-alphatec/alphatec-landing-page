@@ -25,7 +25,7 @@
   --warn: #fcd34d;
   --radius: 14px;
   --maxw: 1180px;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
+  --mono: var(--sans);  /* typewriter look dropped site-wide — mono now maps to the professional sans stack */
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --display: "Inter Tight", "Inter", system-ui, sans-serif;
 }
@@ -58,7 +58,7 @@ a { color: inherit; text-decoration: none; }
 
 .eyebrow {
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--ink-3); display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px;
+  color: var(--ink-3); display: none; align-items: center; gap: 9px; margin: 0 0 20px;   /* eyebrow labels hidden site-wide */
 }
 .eyebrow::before { content: ""; width: 6px; height: 6px; background: var(--red); border-radius: 50%; box-shadow: 0 0 10px var(--red-glow); }
 .eyebrow.center { justify-content: center; }
@@ -66,7 +66,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4 { text-wrap: balance; margin: 0; font-weight: 600; letter-spacing: -0.02em; }
 h1, h2 { font-family: var(--display); }
 h1 {
-  font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em;
+  font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.1; letter-spacing: -0.035em; padding-bottom: 0.1em;
   background: linear-gradient(180deg, #fff, #b4bcd0);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -126,7 +126,7 @@ section { position: relative; padding: 108px 0; }
 .band { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
 /* ---------- HERO ---------- */
-.hero { padding-top: 168px; padding-bottom: 96px; overflow: hidden; }
+.hero { position: relative; padding-top: 168px; padding-bottom: 96px; overflow: hidden; }
 /* Purple ambient glow behind the hero (Momentum signature). */
 .hero::before {
   content: ""; position: absolute; top: -180px; left: 50%; transform: translateX(-50%);
@@ -288,11 +288,11 @@ section { position: relative; padding: 108px 0; }
 .inv .right { padding: 44px; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--red) 6%, var(--panel)); }
 @media (max-width: 860px) { .inv .right { border-left: 0; border-top: 1px solid var(--line); } }
 .inv .kws { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
-.inv .kws span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; padding: 6px 11px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--ink-2); }
-.lock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--warn); margin-bottom: 16px; }
+.inv .kws span { font-family: var(--sans); font-size: 11px; letter-spacing: .06em; padding: 6px 11px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--ink-2); }
+.lock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--warn); margin-bottom: 16px; }
 .ir-form { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
 .ir-form input[type="password"],
-.ir-form input[type="email"] { padding: 12px 14px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 0.9rem; width: 100%; }
+.ir-form input[type="email"] { padding: 12px 14px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 0.9rem; width: 100%; }
 .ir-form input[type="password"]:focus,
 .ir-form input[type="email"]:focus { outline: none; border-color: var(--red); }
 .ir-consent { display: flex; align-items: flex-start; gap: 9px; font-size: 0.82rem; line-height: 1.45; color: var(--ink-2); }
