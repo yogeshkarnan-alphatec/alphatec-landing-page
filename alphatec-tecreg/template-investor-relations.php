@@ -84,7 +84,7 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 									<span class="ir-error"><?php echo esc_html( $ir_error_msg ); ?></span>
 								<?php endif; ?>
 							</form>
-							<p style="font-size:0.8rem; color:var(--ink-2); margin-top:10px">We&rsquo;ll email you the fact sheet and may follow up. No newsletter, unsubscribe anytime.</p>
+							<p style="font-size:0.8rem; color:var(--ink-2); margin-top:10px">We&rsquo;ll email you the fact sheet and may follow up.</p>
 						<?php endif; ?>
 
 						<p style="font-size:0.86rem; margin-top:22px">Request access from our Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
