@@ -20,10 +20,6 @@ get_header();
 	<div class="wrap narrow">
 		<article class="prose reveal" id="legal">
 
-			<div class="review-note">
-				<b>Please verify before launch:</b> these details were carried over from the previous website. Confirm the current CEO/management, phone number, tax IDs and register entries are still accurate (the old site listed both a Chemnitz number and a mobile number, and an <code>info@alpha-consulting.eu</code> contact).
-			</div>
-
 			<h2 class="mt-0">Angaben zum Unternehmen</h2>
 			<address class="addr">
 				<strong>ALPHATEC GmbH</strong><br>

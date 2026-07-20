@@ -21,10 +21,6 @@ get_header();
 	<div class="wrap narrow">
 		<article class="prose reveal">
 
-			<div class="review-note">
-				<b>Rechtliche Pr&uuml;fung erforderlich:</b> Dieser Text wurde von der bisherigen Website &uuml;bernommen. Bitte lassen Sie ihn vor Ver&ouml;ffentlichung juristisch pr&uuml;fen und aktualisieren &mdash; insbesondere die Abschnitte zu <b>Google Analytics</b> und <b>Google Maps</b>: diese sind nur beizubehalten, wenn die neue Website diese Dienste tats&auml;chlich einsetzt. Andernfalls entfernen.
-			</div>
-
 			<div class="toc">
 				<h4>Inhalt</h4>
 				<a href="#allgemein">Allgemeine Hinweise</a>
