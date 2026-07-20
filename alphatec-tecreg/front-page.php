@@ -267,7 +267,7 @@ get_header();
 				<div class="hero-cta" style="margin-top:28px"><?php alphatec_btn( 'Investor Relations', home_url( '/investor-relations/' ), 'primary' ); ?></div>
 			</div>
 			<div class="right">
-				<div class="lock">&#128274; Confidential</div>
+				<div class="lock">Confidential</div>
 				<h3 style="margin-bottom:10px">Investor Fact Sheet</h3>
 				<p style="font-size:0.94rem; margin-bottom:22px">For investor discussion. Request password-protected access on the Investor Relations page.</p>
 				<p style="font-size:0.86rem">Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>
