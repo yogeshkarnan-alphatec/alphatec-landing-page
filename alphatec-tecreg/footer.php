@@ -278,7 +278,7 @@ $sales_err_msg = isset( $demo_errs[ $sales_err ] ) ? $demo_errs[ $sales_err ] : 
 
 		<div class="foot-base">
 			<span>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> ALPHATEC GmbH. All rights reserved.</span>
-			<span>Dr. Thomas Krause, CEO &middot; Prof. Dr. Julia Krause, CTO</span>
+			<span>Dr. Thomas Krause, CEO</span>
 		</div>
 	</div>
 </footer>
