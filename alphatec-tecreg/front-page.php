@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage — ALPHA Compliance Hub + ALPHATEC AI Services.
+ * Homepage - ALPHA Compliance Hub + ALPHATEC AI Services.
  *
  * @package alphatec
  */
@@ -13,7 +13,7 @@ get_header();
 	<div class="wrap">
 		<p class="eyebrow">Technical &amp; Regulatory Compliance &middot; TecReg OS</p>
 		<h1>Compliance without <span class="accent">Complexity.</span></h1>
-		<p class="lead">ALPHA Compliance Hub transforms technical and regulatory compliance into an AI-driven process &mdash; from engineering and product development to certification, approvals, market access and re-certification.</p>
+		<p class="lead">ALPHA Compliance Hub transforms technical and regulatory compliance into an AI-driven process, from engineering and product development to certification, approvals, market access and re-certification.</p>
 		<div class="hero-cta">
 			<?php
 			alphatec_btn( 'Request Demo', '#demo', 'primary' );
@@ -44,7 +44,7 @@ get_header();
 			<div class="pillar ai">
 				<span class="tag">ALPHATEC AI Services</span>
 				<h3>Building AI-powered data intelligence for regulated industries.</h3>
-				<p>For manufacturers, organizations and regulated industries. Transform fragmented data into actionable intelligence &mdash; automate workflows, unlock knowledge, improve decision-making and scale operations through practical artificial intelligence.</p>
+				<p>For manufacturers, organizations and regulated industries. Transform fragmented data into actionable intelligence: automate workflows, unlock knowledge, improve decision-making and scale operations through practical artificial intelligence.</p>
 				<div class="links">
 					<a href="<?php echo esc_url( home_url( '/ai-services/' ) ); ?>">Build Compliance Intelligence <span aria-hidden="true">&rarr;</span></a>
 					<a href="<?php echo esc_url( home_url( '/ai-services/#strategy' ) ); ?>">Book an AI Strategy Session <span aria-hidden="true">&rarr;</span></a>
@@ -91,7 +91,7 @@ get_header();
 			<div class="reveal">
 				<p class="eyebrow">Powered by Compliance AI</p>
 				<h2 style="margin-bottom:16px">ACH transforms regulatory data into actionable intelligence.</h2>
-				<p class="lead" style="margin-bottom:34px">A network of specialized AI agents works across your compliance surface &mdash; continuously monitoring, structuring and predicting.</p>
+				<p class="lead" style="margin-bottom:34px">A network of specialized AI agents works across your compliance surface, continuously monitoring, structuring and predicting.</p>
 				<div class="agent-list">
 					<div class="agent-row"><span class="k">01</span><div><h3 class="name">AI Regulatory Agent</h3><p>Continuously monitors standards, regulations and approval requirements.</p></div></div>
 					<div class="agent-row"><span class="k">02</span><div><h3 class="name">AI Certification Agent</h3><p>Identifies certification pathways and required conformity assessments.</p></div></div>
@@ -141,7 +141,7 @@ get_header();
 			<div class="reveal">
 				<p class="eyebrow">From Engineering to Market Readiness</p>
 				<h2 style="margin-bottom:18px">Most compliance platforms start with certification.<br>ALPHA Compliance Hub starts much earlier.</h2>
-				<p class="lead">ACH connects every stage of the product lifecycle through a unified compliance intelligence layer &mdash; so requirements are met by design, not discovered at the gate.</p>
+				<p class="lead">ACH connects every stage of the product lifecycle through a unified compliance intelligence layer, so requirements are met by design, not discovered at the gate.</p>
 				<div class="hero-cta"><?php alphatec_btn( 'See the platform', home_url( '/alpha-compliance-hub/' ), 'primary' ); ?></div>
 			</div>
 			<div class="flow reveal">
@@ -263,7 +263,7 @@ get_header();
 			<div class="left">
 				<p class="eyebrow">Investor Relations</p>
 				<h2 style="font-size:1.9rem; margin-bottom:16px">Platform. Intelligence. Growth.</h2>
-				<p>ALPHA Compliance Hub generates scalable recurring revenues through compliance automation. ALPHATEC AI Services expands customer value through high-impact AI solutions &mdash; together, an ecosystem where compliance data becomes a strategic asset.</p>
+				<p>ALPHA Compliance Hub generates scalable recurring revenues through compliance automation. ALPHATEC AI Services expands customer value through high-impact AI solutions: together, an ecosystem where compliance data becomes a strategic asset.</p>
 				<div class="hero-cta" style="margin-top:28px"><?php alphatec_btn( 'Investor Relations', home_url( '/investor-relations/' ), 'primary' ); ?></div>
 			</div>
 			<div class="right">
