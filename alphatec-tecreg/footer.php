@@ -227,7 +227,7 @@ $sales_err_msg = isset( $demo_errs[ $sales_err ] ) ? $demo_errs[ $sales_err ] : 
 			<div class="foot-col foot-about">
 				<?php $brand_uri = get_stylesheet_directory_uri() . '/assets/img/'; ?>
 				<a class="brand brand--footer" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="ALPHATEC home">
-					<img class="brand__logo brand__logo--light" src="<?php echo esc_url( $brand_uri . 'logo-alphatec.png' ); ?>" alt="" width="3100" height="375" loading="lazy" decoding="async">
+					<!-- <img class="brand__logo brand__logo--light" src="<?php echo esc_url( $brand_uri . 'logo-alphatec.png' ); ?>" alt="" width="3100" height="375" loading="lazy" decoding="async"> -->
 					<img class="brand__logo brand__logo--dark" src="<?php echo esc_url( $brand_uri . 'logo-alphatec-dark.png' ); ?>" alt="" width="3100" height="375" loading="lazy" decoding="async">
 				</a>
 				<!-- <p class="foot-lead">Building the operating system for regulated industries &mdash; where compliance becomes automated, predictive and data-driven.</p> -->

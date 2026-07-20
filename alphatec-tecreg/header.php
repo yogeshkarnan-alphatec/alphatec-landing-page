@@ -25,7 +25,7 @@
 			<?php else :
 				$logo_uri = get_stylesheet_directory_uri() . '/assets/img/';
 			?>
-				<img class="brand__logo brand__logo--light" src="<?php echo esc_url( $logo_uri . 'logo-alphatec.png' ); ?>" alt="" width="3100" height="375" decoding="async">
+				<!-- <img class="brand__logo brand__logo--light" src="<?php echo esc_url( $logo_uri . 'logo-alphatec.png' ); ?>" alt="" width="3100" height="375" decoding="async"> -->
 				<img class="brand__logo brand__logo--dark" src="<?php echo esc_url( $logo_uri . 'logo-alphatec-dark.png' ); ?>" alt="" width="3100" height="375" decoding="async">
 			<?php endif; ?>
 		</a>
