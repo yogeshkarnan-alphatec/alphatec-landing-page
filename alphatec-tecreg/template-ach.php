@@ -135,7 +135,7 @@ get_header();
 			</div>
 			<div class="feature-media diagram" aria-hidden="true">
 				<!-- Predictive compliance dashboard: bars + a risk line -->
-				<svg viewBox="0 0 400 240" role="img" aria-label="Predictive compliance dashboard with trend and risk threshold">
+				<svg viewBox="0 0 400 240" role="img" aria-label="Predictive compliance dashboard with trend">
 					<line x1="40" y1="40" x2="40" y2="190" class="flow-line"/>
 					<line x1="40" y1="190" x2="380" y2="190" class="flow-line"/>
 					<g fill="var(--line-2)">
@@ -147,8 +147,6 @@ get_header();
 						<rect x="320" y="110" width="26" height="80" rx="3"/>
 					</g>
 					<path class="flow-line animated" d="M50 160 L83 150 L133 128 L183 138 L233 105 L283 78 L333 118" style="stroke:var(--cyan)"/>
-					<line x1="40" y1="88" x2="380" y2="88" stroke="var(--red)" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
-					<text x="44" y="82" text-anchor="start" class="node-label dim" style="fill:var(--red)">risk threshold</text>
 				</svg>
 			</div>
 		</div>
