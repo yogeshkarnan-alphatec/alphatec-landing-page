@@ -85,8 +85,6 @@ nav#nav {
 nav#nav.scrolled { border-bottom-color: var(--line); }
 nav#nav .wrap { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; color: var(--ink); }
-.brand b { color: var(--red); font-weight: 700; }
-.brand .dot { width: 9px; height: 9px; border-radius: 2px; background: var(--red); box-shadow: 0 0 12px var(--red-glow); }
 /* Logo wordmark (uses official artwork; light/dark variants swap with theme) */
 .brand__logo { height: 34px; width: auto; max-width: none; display: block; }
 .brand__logo--light { display: none; }   /* dark-only site → always show the light-on-dark wordmark */
@@ -416,10 +414,6 @@ body.modal-open { overflow: hidden; }
   .funding-logo.wide { height: auto; width: 100%; }
   .funding-logo.seal { height: 76px; width: 76px; }
 }
-.logo-ph { border: 1px solid var(--line-2); border-radius: 8px; padding: 14px 18px; background: var(--panel); display: flex; flex-direction: column; gap: 3px; min-width: 180px; }
-.logo-ph b { font-size: 0.86rem; color: var(--ink); font-weight: 600; }
-.logo-ph small { font-size: 0.72rem; color: var(--ink-3); }
-.logo-ph .badge { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--warn); text-transform: uppercase; margin-bottom: 4px; }
 .foot-base { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--ink-3); }
 
 /* ---------- UTIL ---------- */
@@ -429,3 +423,17 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 .mt-0 { margin-top: 0; }
 .center { text-align: center; }
+
+
+/* Coverflow card carousel (AI Services - What We Build) */
+.card-carousel { position: relative; margin-top: 8px; }
+.card-track { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 12px 0 20px; scrollbar-width: none; -ms-overflow-style: none; }
+.card-track::-webkit-scrollbar { display: none; }
+.card-track::before, .card-track::after { content: ""; flex: 0 0 max(0px, calc(50% - 220px)); }
+.card-track > .card { flex: 0 0 min(440px, 82vw); scroll-snap-align: center; opacity: .32; filter: blur(1px); transform: scale(.9); transition: opacity .45s ease, filter .45s ease, transform .45s ease; }
+.card-track > .card.is-active { opacity: 1; filter: none; transform: scale(1); }
+.car-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg) 60%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); font-size: 17px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s; }
+.car-arrow:hover { background: var(--panel-2); border-color: var(--ink-3); }
+.car-arrow.prev { left: 2px; }
+.car-arrow.next { right: 2px; }
+@media (prefers-reduced-motion: reduce) { .card-track { scroll-behavior: auto; } .card-track > .card { transition: none; } }

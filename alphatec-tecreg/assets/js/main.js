@@ -150,4 +150,35 @@
     init(); draw();
     addEventListener('resize', function () { if (raf) cancelAnimationFrame(raf); init(); draw(); });
   }
+
+  /* ---- coverflow card carousel (arrows + centered focus) ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.card-carousel'), function (car) {
+    var track = car.querySelector('.card-track');
+    if (!track) return;
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.card'));
+    if (!cards.length) return;
+    function activeIndex() {
+      var t = track.getBoundingClientRect(), mid = t.left + t.width / 2, best = 0, bd = Infinity;
+      cards.forEach(function (c, i) { var r = c.getBoundingClientRect(); var d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      return best;
+    }
+    function paint() { var a = activeIndex(); cards.forEach(function (c, i) { c.classList.toggle('is-active', i === a); }); return a; }
+    function center(card, smooth) {
+      var t = track.getBoundingClientRect(), r = card.getBoundingClientRect();
+      track.scrollBy({ left: (r.left + r.width / 2) - (t.left + t.width / 2), behavior: smooth ? 'smooth' : 'auto' });
+    }
+    var rid;
+    var onScrollC = function () { if (rid) cancelAnimationFrame(rid); rid = requestAnimationFrame(paint); };
+    track.addEventListener('scroll', onScrollC, { passive: true });
+    addEventListener('resize', onScrollC, { passive: true });
+    Array.prototype.forEach.call(car.querySelectorAll('.car-arrow'), function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = parseInt(btn.getAttribute('data-dir'), 10) || 1;
+        var i = Math.max(0, Math.min(cards.length - 1, paint() + dir));
+        center(cards[i], true);
+      });
+    });
+    center(cards[Math.floor(cards.length / 2)], false);
+    paint();
+  });
 })();
