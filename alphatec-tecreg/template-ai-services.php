@@ -79,7 +79,7 @@ get_header();
 			</div>
 			<div class="diagram reveal" aria-hidden="true">
 				<!-- Enterprise integration: SAP/ERP/PLM/MES/Docs -> ALPHATEC AI -> outputs -->
-				<svg viewBox="0 0 360 320" role="img" aria-label="Enterprise systems feed ALPHATEC AI, producing recommendations, predictions and compliance intelligence">
+				<svg viewBox="0 0 360 288" role="img" aria-label="Enterprise systems feed ALPHATEC AI, producing recommendations, predictions and compliance intelligence">
 					<g class="node-label dim" text-anchor="middle">
 						<rect x="20" y="18" width="70" height="26" rx="6" class="node-box"/><text x="55" y="35">SAP</text>
 						<rect x="20" y="52" width="70" height="26" rx="6" class="node-box"/><text x="55" y="69">ERP</text>
@@ -87,22 +87,25 @@ get_header();
 						<rect x="20" y="120" width="70" height="26" rx="6" class="node-box"/><text x="55" y="137">MES</text>
 						<rect x="20" y="154" width="70" height="26" rx="6" class="node-box"/><text x="55" y="171">Docs</text>
 					</g>
-					<path class="flow-line animated" d="M90 31 H150 V90"/>
-					<path class="flow-line animated" d="M90 65 H150 V90"/>
-					<path class="flow-line animated" d="M90 99 H150"/>
-					<path class="flow-line animated" d="M90 133 H150 V108"/>
-					<path class="flow-line animated" d="M90 167 H150 V108"/>
-					<rect x="150" y="78" width="150" height="44" rx="10" fill="color-mix(in srgb, var(--red) 12%, var(--panel-2))" stroke="var(--red)" stroke-width="1.5"/>
-					<circle cx="172" cy="100" r="6" fill="var(--red)" class="node-pulse"/>
-					<text x="230" y="105" text-anchor="middle" class="node-label">ALPHATEC AI</text>
-					<path class="flow-line animated" d="M225 122 V150"/>
+					<!-- sources fan into a manifold bus, then one clean line into the AI core -->
+					<path class="flow-line animated" d="M90 31 H118"/>
+					<path class="flow-line animated" d="M90 65 H118"/>
+					<path class="flow-line animated" d="M90 99 H118"/>
+					<path class="flow-line animated" d="M90 133 H118"/>
+					<path class="flow-line animated" d="M90 167 H118"/>
+					<path class="flow-line animated" d="M118 31 V167"/>
+					<path class="flow-line animated" d="M118 100 H150"/>
+					<rect x="150" y="76" width="182" height="48" rx="10" fill="color-mix(in srgb, var(--red) 12%, var(--panel-2))" stroke="var(--red)" stroke-width="1.5"/>
+					<circle cx="176" cy="100" r="6" fill="var(--red)" class="node-pulse"/>
+					<text x="250" y="105" text-anchor="middle" class="node-label">ALPHATEC AI</text>
+					<path class="flow-line animated" d="M241 124 V148"/>
 					<g class="node-label" text-anchor="middle">
-						<rect x="150" y="152" width="150" height="30" rx="7" class="node-box"/><text x="225" y="172">Recommendations</text>
-						<rect x="150" y="190" width="150" height="30" rx="7" class="node-box"/><text x="225" y="210">Predictions</text>
-						<rect x="150" y="228" width="150" height="30" rx="7" class="node-box" stroke="var(--cyan)"/><text x="225" y="248" style="fill:var(--ink)">Compliance Intelligence</text>
+						<rect x="150" y="148" width="182" height="30" rx="7" class="node-box"/><text x="241" y="168">Recommendations</text>
+						<rect x="150" y="192" width="182" height="30" rx="7" class="node-box"/><text x="241" y="212">Predictions</text>
+						<rect x="150" y="236" width="182" height="30" rx="7" class="node-box" stroke="var(--cyan)"/><text x="241" y="256" style="fill:var(--ink)">Compliance Intelligence</text>
 					</g>
-					<path class="flow-line animated" d="M225 182 V190"/>
-					<path class="flow-line animated" d="M225 220 V228"/>
+					<path class="flow-line animated" d="M241 178 V192"/>
+					<path class="flow-line animated" d="M241 222 V236"/>
 				</svg>
 			</div>
 		</div>

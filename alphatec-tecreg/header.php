@@ -45,7 +45,6 @@
 				alphatec_default_menu();
 			}
 			?>
-			<button class="theme-toggle" id="tt" aria-label="Toggle light / dark theme" type="button">&#9680;</button>
 			<?php alphatec_btn( 'Request Demo', '#demo', 'primary' ); ?>
 		</div>
 	</div>

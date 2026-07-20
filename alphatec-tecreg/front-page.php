@@ -18,7 +18,6 @@ get_header();
 			<?php
 			alphatec_btn( 'Request Demo', '#demo', 'primary' );
 			alphatec_btn( 'Explore Platform', home_url( '/alpha-compliance-hub/' ), 'ghost' );
-			alphatec_btn( 'Talk to an ACH Expert', '#demo', 'ghost' );
 			?>
 		</div>
 		<div class="hero-meta">
@@ -40,7 +39,6 @@ get_header();
 				<div class="links">
 					<a href="<?php echo esc_url( '#demo' ); ?>">Request Demo <span aria-hidden="true">&rarr;</span></a>
 					<a href="<?php echo esc_url( home_url( '/alpha-compliance-hub/' ) ); ?>">Explore Platform <span aria-hidden="true">&rarr;</span></a>
-					<a href="<?php echo esc_url( '#demo' ); ?>">Talk to an ACH Expert <span aria-hidden="true">&rarr;</span></a>
 				</div>
 			</div>
 			<div class="pillar ai">
@@ -221,12 +219,13 @@ get_header();
 					<rect x="90" y="118" width="220" height="52" rx="10" fill="color-mix(in srgb, var(--red) 12%, var(--panel-2))" stroke="var(--red)" stroke-width="1.5"/>
 					<circle cx="116" cy="144" r="6" fill="var(--red)" class="node-pulse"/>
 					<text x="205" y="149" text-anchor="middle" class="node-label">AI Intelligence Layer</text>
-					<!-- layer -> outputs -->
-					<path class="flow-line animated" d="M200 170 V196"/>
-					<path class="flow-line animated" d="M80 210 H320"/>
-					<path class="flow-line animated" d="M80 196 V218"/>
-					<path class="flow-line animated" d="M200 196 V218"/>
-					<path class="flow-line animated" d="M320 196 V218"/>
+					<!-- layer -> outputs: stub down to a distribution bus, then aligned drops to each box centre (76 / 200 / 324) -->
+					<path class="flow-line animated" d="M200 170 V200"/>
+					<path class="flow-line animated" d="M200 200 H76"/>
+					<path class="flow-line animated" d="M200 200 H324"/>
+					<path class="flow-line animated" d="M76 200 V220"/>
+					<path class="flow-line animated" d="M200 200 V220"/>
+					<path class="flow-line animated" d="M324 200 V220"/>
 					<!-- outputs: three evenly spaced -->
 					<rect x="24" y="220" width="104" height="44" rx="8" class="node-box"/><text x="76" y="247" text-anchor="middle" class="node-label dim">Insights</text>
 					<rect x="148" y="220" width="104" height="44" rx="8" class="node-box"/><text x="200" y="247" text-anchor="middle" class="node-label dim">Automation</text>
@@ -268,7 +267,7 @@ get_header();
 				<div class="hero-cta" style="margin-top:28px"><?php alphatec_btn( 'Investor Relations', home_url( '/investor-relations/' ), 'primary' ); ?></div>
 			</div>
 			<div class="right">
-				<div class="lock">&#128274; Confidential</div>
+				<div class="lock">Confidential</div>
 				<h3 style="margin-bottom:10px">Investor Fact Sheet</h3>
 				<p style="font-size:0.94rem; margin-bottom:22px">For investor discussion. Request password-protected access on the Investor Relations page.</p>
 				<p style="font-size:0.86rem">Investor Relations Team<br><a href="mailto:investor.relations@alpha-tec.gmbh" style="color:var(--red)">investor.relations@alpha-tec.gmbh</a></p>

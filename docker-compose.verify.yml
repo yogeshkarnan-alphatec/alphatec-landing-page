@@ -1,0 +1,56 @@
+# Isolated verification stack — separate DB, port 8090, separate volumes.
+# Does NOT touch the main alphatec_wp / alphatec_wp_db containers.
+# Bring up:   docker compose -p alphatec_verify -f docker-compose.verify.yml up -d
+# Tear down:  docker compose -p alphatec_verify -f docker-compose.verify.yml down -v
+services:
+  db:
+    image: mariadb:11
+    container_name: alphatec_verify_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+    volumes:
+      - vdb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    container_name: alphatec_verify_wp
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8090:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: 1
+    volumes:
+      - vwp_data:/var/www/html
+      - ./alphatec-tecreg:/var/www/html/wp-content/themes/alphatec-tecreg
+
+  wpcli:
+    image: wordpress:cli-php8.3
+    depends_on:
+      - wordpress
+      - db
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - vwp_data:/var/www/html
+      - ./alphatec-tecreg:/var/www/html/wp-content/themes/alphatec-tecreg
+
+volumes:
+  vdb_data:
+  vwp_data:

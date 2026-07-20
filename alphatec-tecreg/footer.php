@@ -166,7 +166,8 @@ $session_err_msg = isset( $demo_errs[ $session_err ] ) ? $demo_errs[ $session_er
 				<address class="foot-contact">
 					<span class="foot-contact__name">ALPHATEC GmbH</span>
 					<span>Kassbergstra&szlig;e 39 &middot; 09112 Chemnitz, Germany</span>
-					<span><a href="tel:+493716665840">+49 371 666 58 40</a> &middot; <a href="mailto:thomas.krause@alpha-tec.gmbh">thomas.krause@alpha-tec.gmbh</a></span>
+					<span><a href="mailto:thomas.krause@alpha-tec.gmbh">thomas.krause@alpha-tec.gmbh</a></span>
+					<span><a href="tel:+493716665840">+49 371 666 58 40</a></span>
 				</address>
 			</div>
 

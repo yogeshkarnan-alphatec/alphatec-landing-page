@@ -34,6 +34,14 @@ function alphatec_assets() {
 	$dir = get_stylesheet_directory();
 	$uri = get_stylesheet_directory_uri();
 
+	// Webfonts: Inter (body) + Inter Tight (display headings).
+	wp_enqueue_style(
+		'alphatec-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap',
+		array(),
+		null
+	);
+
 	// Main stylesheet (versioned by file mtime so cache busts on edit).
 	$css_path = $dir . '/assets/css/main.css';
 	$css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : ALPHATEC_VERSION;
@@ -47,6 +55,18 @@ function alphatec_assets() {
 	wp_enqueue_script( 'alphatec-main', $uri . '/assets/js/main.js', array(), $js_ver, true );
 }
 add_action( 'wp_enqueue_scripts', 'alphatec_assets' );
+
+/**
+ * Preconnect to Google Fonts so the webfonts start loading sooner.
+ */
+function alphatec_resource_hints( $hints, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$hints[] = 'https://fonts.googleapis.com';
+		$hints[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+	}
+	return $hints;
+}
+add_filter( 'wp_resource_hints', 'alphatec_resource_hints', 10, 2 );
 
 /**
  * Small helper: render a CTA button.
