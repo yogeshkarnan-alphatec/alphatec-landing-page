@@ -17,7 +17,6 @@ get_header();
 		<div class="hero-cta">
 			<?php
 			alphatec_btn( 'Book an AI Strategy Session', home_url( '/ai-services/#strategy' ), 'primary' );
-			alphatec_btn( 'Explore What\'s Possible', home_url( '/ai-services/#build' ), 'ghost' );
 			?>
 		</div>
 	</div>
