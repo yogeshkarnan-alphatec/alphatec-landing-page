@@ -35,10 +35,10 @@ get_header();
 			<div class="diagram reveal" aria-hidden="true">
 				<!-- Data -> Knowledge -> Intelligence -> Automation -> Prediction -->
 				<svg viewBox="0 0 300 380" role="img" aria-label="Data refined into knowledge, intelligence, automation and prediction">
-					<path class="flow-line animated" d="M150 44 V70"/>
-					<path class="flow-line animated" d="M150 110 V136"/>
-					<path class="flow-line animated" d="M150 176 V202"/>
-					<path class="flow-line animated" d="M150 242 V268"/>
+					<path class="flow-line animated" d="M150 44 V80"/>
+					<path class="flow-line animated" d="M150 110 V146"/>
+					<path class="flow-line animated" d="M150 176 V212"/>
+					<path class="flow-line animated" d="M150 242 V278"/>
 					<rect x="70" y="14" width="160" height="30" rx="8" class="node-box"/><text x="150" y="34" text-anchor="middle" class="node-label dim">Data</text>
 					<rect x="70" y="80" width="160" height="30" rx="8" class="node-box"/><text x="150" y="100" text-anchor="middle" class="node-label dim">Knowledge</text>
 					<rect x="70" y="146" width="160" height="30" rx="8" class="node-box" stroke="var(--cyan)"/><text x="150" y="166" text-anchor="middle" class="node-label">Intelligence</text>
