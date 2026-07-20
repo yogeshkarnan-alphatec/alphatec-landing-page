@@ -91,10 +91,9 @@ function alphatec_btn( $label, $href = '#', $style = '' ) {
  */
 function alphatec_default_menu() {
 	$items = array(
-		'#platform'  => 'Platform',
-		'#agents'    => 'Compliance AI',
-		'#services'  => 'AI Services',
-		'#investor'  => 'Investors',
+		home_url( '/alpha-compliance-hub/' )  => 'Platform',
+		home_url( '/ai-services/' )  => 'AI Services',
+		home_url( '/investor-relations/' )  => 'Investors',
 		home_url( '/pricing/' )   => 'Pricing',
 	);
 	echo '<div class="navlinks-inner">';
