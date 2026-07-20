@@ -70,7 +70,7 @@ get_header();
 <!-- WHAT WE BUILD -->
 <section>
 	<div class="wrap">
-		<div class="sec-head reveal"><p class="eyebrow">What We Build</p><h2>Production-ready AI, not experiments.</h2></div>
+		<div class="sec-head reveal"><p class="eyebrow">What We Build</p><h2>Where AI meets your daily operations.</h2></div>
 		<div class="card-carousel reveal">
 			<button type="button" class="car-arrow prev" data-dir="-1" aria-label="Previous card">&#10094;</button>
 			<div class="card-track">
