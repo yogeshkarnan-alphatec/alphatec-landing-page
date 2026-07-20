@@ -245,7 +245,6 @@ $sales_err_msg = isset( $demo_errs[ $sales_err ] ) ? $demo_errs[ $sales_err ] : 
 				<a href="<?php echo esc_url( home_url( '/alpha-compliance-hub/#product-list' ) ); ?>">Product List</a>
 				<a href="<?php echo esc_url( home_url( '/alpha-compliance-hub/#certify' ) ); ?>">Certify</a>
 				<a href="<?php echo esc_url( home_url( '/alpha-compliance-hub/#predictive' ) ); ?>">Predictive Management</a>
-				<a href="<?php echo esc_url( '#demo' ); ?>">Request Demo</a>
 			</div>
 
 			<div class="foot-col">
