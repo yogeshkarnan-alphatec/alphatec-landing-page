@@ -129,7 +129,7 @@ $datenschutz   = get_permalink( get_page_by_path( 'datenschutz' ) );
 	<div class="wrap">
 		<div class="sec-head reveal">
 			<p class="eyebrow">The Opportunity</p>
-			<h2>Building the Operating System for Regulated Industries.</h2>
+			<!-- <h2>Building the Operating System for Regulated Industries.</h2> -->
 			<p>We believe the future of compliance is automated, predictive and data-driven. ALPHA Compliance Hub creates the digital foundation; ALPHATEC AI Services unlocks intelligence from data. Together, they form a scalable platform for manufacturers, infrastructure operators and regulated organizations worldwide.</p>
 		</div>
 		<div class="inv reveal">

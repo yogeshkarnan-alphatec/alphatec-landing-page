@@ -162,7 +162,7 @@ $session_err_msg = isset( $demo_errs[ $session_err ] ) ? $demo_errs[ $session_er
 					<img class="brand__logo brand__logo--light" src="<?php echo esc_url( $brand_uri . 'logo-alphatec.png' ); ?>" alt="" width="3100" height="375" loading="lazy" decoding="async">
 					<img class="brand__logo brand__logo--dark" src="<?php echo esc_url( $brand_uri . 'logo-alphatec-dark.png' ); ?>" alt="" width="3100" height="375" loading="lazy" decoding="async">
 				</a>
-				<p class="foot-lead">Building the operating system for regulated industries &mdash; where compliance becomes automated, predictive and data-driven.</p>
+				<!-- <p class="foot-lead">Building the operating system for regulated industries &mdash; where compliance becomes automated, predictive and data-driven.</p> -->
 				<address class="foot-contact">
 					<span class="foot-contact__name">ALPHATEC GmbH</span>
 					<span>Kassbergstra&szlig;e 39 &middot; 09112 Chemnitz, Germany</span>
