@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ALPHATEC">
+	<rect width="512" height="512" rx="128" fill="#7170ff"/>
+	<g fill="none" stroke="#ffffff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M136 384 L256 128 L376 384"/>
+		<path d="M177 296 H335"/>
+	</g>
+</svg>
